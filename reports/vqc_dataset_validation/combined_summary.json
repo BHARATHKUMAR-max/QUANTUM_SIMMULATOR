@@ -1,0 +1,103 @@
+{
+  "execution_timestamp_utc": "2026-11-27T05:30:44.478035+00:00",
+  "experiment_configuration": {
+    "seeds": [
+      42,
+      101,
+      202
+    ],
+    "split_seed": 42,
+    "split_mode": "fixed",
+    "epochs": 30,
+    "batch_size": 16,
+    "learning_rate": 0.01,
+    "optimizer": "adam",
+    "entanglement": "linear",
+    "rotation_gates": "RX+RY+RZ",
+    "simulator_backend": "default.qubit"
+  },
+  "datasets": {
+    "breast_cancer": {
+      "task": "binary_classification",
+      "n_classes": 2,
+      "classes": [
+        "benign",
+        "malignant"
+      ],
+      "n_qubits": 4,
+      "circuit_depth": 1,
+      "quantum_parameters": 12,
+      "head_parameters": 0,
+      "total_trainable_parameters": 12,
+      "train_samples": 90,
+      "test_samples": 30,
+      "selected_features": [
+        "num__worst radius",
+        "num__worst perimeter",
+        "num__worst area",
+        "num__worst concave points"
+      ],
+      "successful_runs": 3,
+      "failed_runs": 0,
+      "metrics": {
+        "accuracy_mean": 0.755556,
+        "accuracy_std": 0.101835,
+        "f1_macro_mean": 0.741375,
+        "f1_macro_std": 0.091829
+      },
+      "timings": {
+        "training_seconds_mean": 59.590807,
+        "training_seconds_std": 16.98076,
+        "inference_seconds_mean": 0.115745,
+        "inference_seconds_std": 0.079066,
+        "total_wall_clock_mean": 59.902936
+      },
+      "telemetry": {
+        "device_executions_total_mean": 4890.0,
+        "device_executions_training_mean": 4860.0,
+        "device_executions_inference_mean": 30.0
+      }
+    },
+    "wine": {
+      "task": "multiclass_classification",
+      "n_classes": 3,
+      "classes": [
+        "class_0",
+        "class_1",
+        "class_2"
+      ],
+      "n_qubits": 3,
+      "circuit_depth": 1,
+      "quantum_parameters": 9,
+      "head_parameters": 12,
+      "total_trainable_parameters": 21,
+      "train_samples": 90,
+      "test_samples": 30,
+      "selected_features": [
+        "num__flavanoids",
+        "num__color_intensity",
+        "num__od280/od315_of_diluted_wines"
+      ],
+      "successful_runs": 3,
+      "failed_runs": 0,
+      "metrics": {
+        "accuracy_mean": 0.777778,
+        "accuracy_std": 0.083887,
+        "f1_macro_mean": 0.73476,
+        "f1_macro_std": 0.161369
+      },
+      "timings": {
+        "training_seconds_mean": 35.470618,
+        "training_seconds_std": 3.03371,
+        "inference_seconds_mean": 0.088816,
+        "inference_seconds_std": 0.029865,
+        "total_wall_clock_mean": 35.660733
+      },
+      "telemetry": {
+        "device_executions_total_mean": 4890.0,
+        "device_executions_training_mean": 4860.0,
+        "device_executions_inference_mean": 30.0
+      }
+    }
+  }
+}

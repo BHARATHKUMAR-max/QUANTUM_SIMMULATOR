@@ -81,7 +81,7 @@ QUANTUM_SIMMULATOR/
 │       ├── experiment_config.schema.json
 │       ├── experiment_result.schema.json
 │       └── experiment_state.schema.json
-├── tests/                  # Pytest test suite (843 automated tests)
+├── tests/                  # Pytest test suite (1017 automated tests)
 ├── reports/                # Generated dataset profiles, tables, and figures
 │   └── dataset_profiles/
 │       ├── breast_cancer/
@@ -118,6 +118,12 @@ Detailed project planning, technical architecture, and acceptance criteria are m
 - [Quantum Angle Encoding](docs/QUANTUM_ANGLE_ENCODING.md) — Reusable feature-to-qubit angle encoding module, linear scaling to [-π, π], strict training-only fitting, out-of-range clipping, and 1-to-1 sequential wire mapping.
 - [Parameterized VQC Circuit](docs/QUANTUM_VQC_CIRCUIT.md) — Reusable parameterized Variational Quantum Circuit, trainable rotation sequences (RX, RY, RZ), linear and circular CNOT entanglement, multi-qubit Pauli-Z expectations, autodiff gradients, and circuit visualizations.
 - [VQC Classification Interface](docs/QUANTUM_VQC_CLASSIFICATION.md) — Binary and multiclass VQC prediction interface, single-wire expectation probability mapping, multiclass linear head + softmax, label preservation, and evaluation framework integration.
+- [VQC Training](docs/QUANTUM_VQC_TRAINING.md) — Cross-entropy objectives, Adam and COBYLA optimizer loops, joint parameter training, validation monitoring, early stopping, training history, and classical simulation cost limitations.
+- [VQC Reproducibility & Numerical Safety](docs/QUANTUM_VQC_REPRODUCIBILITY.md) — Deterministic seeding with NumPy SeedSequence, minibatch and full-batch training, active NaN/Inf loss and gradient guardrails, and repeated runs failure containment.
+- [VQC Evaluation & Timing](docs/VQC_EVALUATION_AND_TIMING.md) — Shared metrics integration, separate computational timing, quantum metadata, PennyLane tracker telemetry, matched-input verification, and common experiment result schema conformance.
+- [VQC Dataset Validation](docs/VQC_DATASET_VALIDATION.md) — End-to-end VQC validation across Breast Cancer Wisconsin Diagnostic and Wine datasets, convergence trajectories, and execution timing benchmarks.
+- [Quantum Fidelity Kernel](docs/QUANTUM_FIDELITY_KERNEL.md) — Reusable PennyLane quantum state fidelity kernel, second-order Pauli expansion, Gram matrix positive semi-definiteness, and adjoint circuit evaluation.
+- [ZZ Feature Map Architecture](docs/ZZ_FEATURE_MAP.md) — Reusable ZZ entangling quantum feature map, configurable repetitions, linear and circular entanglement, Havlíček/product phase formulas, and publication-quality circuit visualization.
 - [JSON Schemas](docs/schemas/) — Formal Draft 2020-12 validation schemas for configuration, results, and execution state.
 - [MVP Scope](docs/MVP_SCOPE.md) — Formal specifications for datasets, models, trainability analysis, fair comparison modes, and documented research limitations.
 - [Development Backlog](docs/DEVELOPMENT_BACKLOG.md) — Actionable 12-epic development task backlog prioritized across the 8-week schedule.

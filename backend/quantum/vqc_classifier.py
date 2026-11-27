@@ -2,7 +2,8 @@
 backend/quantum/vqc_classifier.py
 =================================
 Binary and Multiclass Variational Quantum Classifier (VQC) prediction interface
-for QML Benchmark Studio.
+for QML Benchmark Studio. Extended in Day 25 to support full gradient-based
+(Adam) and gradient-free (COBYLA) training via VQCTrainer.
 
 Logical Architecture:
 ---------------------
@@ -30,6 +31,11 @@ Logical Architecture:
    - Uses LabelEncoder to map arbitrary labels (strings, integers) to 0..K-1.
    - Preserves deterministic sorted class ordering in `classes_`.
    - Never leaks test labels or invents missing classes.
+
+4. Training (Day 25):
+   - Calling fit(X, y, training_config=...) runs the full training loop.
+   - Exposes history_, training_loss_, validation_loss_, n_epochs_, best_epoch_,
+     converged_, optimizer_metadata_ after training.
 """
 
 from dataclasses import asdict, dataclass, field
@@ -48,6 +54,15 @@ from backend.quantum.vqc import (
     MIN_DEPTH,
     ParameterizedVQC,
     VQCConfig,
+)
+from backend.quantum.vqc_trainer import (
+    VQCTrainer,
+    VQCTrainingConfig,
+    VQCTrainingResult,
+    VQCTrainingError,
+    VQCNumericalError,
+    derive_reproducible_seeds,
+    _make_validation_split,
 )
 
 
@@ -269,7 +284,18 @@ class VQCClassifier:
 
         # Timing tracking
         self.training_time_: float = 0.0
+        self.encoding_time_: float = 0.0
+        self.total_fit_time_: float = 0.0
         self.inference_time_: float = 0.0
+
+        # Training history (populated after fit with training_config)
+        self.history_: Optional[VQCTrainingResult] = None
+        self.training_loss_: List[float] = []
+        self.validation_loss_: List[Optional[float]] = []
+        self.n_epochs_: int = 0
+        self.best_epoch_: int = 0
+        self.converged_: bool = False
+        self.optimizer_metadata_: Dict[str, Any] = {}
 
     # -----------------------------------------------------------------------
     # Fitting
@@ -279,23 +305,33 @@ class VQCClassifier:
         self,
         X: Union[np.ndarray, pd.DataFrame],
         y: Union[np.ndarray, pd.Series, List[Any]],
+        training_config: Optional[Union[VQCTrainingConfig, Dict[str, Any]]] = None,
+        X_val: Optional[Union[np.ndarray, pd.DataFrame]] = None,
+        y_val: Optional[Union[np.ndarray, pd.Series, List[Any]]] = None,
     ) -> "VQCClassifier":
         """
         Fit the VQC Classifier on training data.
 
-        Encodes target labels, fits the input AngleEncoder, and initializes circuit
-        variational weights and multiclass linear head parameters.
+        When training_config is provided (or is a non-None VQCTrainingConfig),
+        a full optimizer training loop is executed (Adam or COBYLA). Otherwise,
+        parameters are initialized and the model is immediately usable with
+        random (un-trained) weights.
 
         Args:
-            X: Training feature matrix (shape: n_samples, n_features).
-            y: Target class labels (shape: n_samples,).
+            X:               Training feature matrix (shape: n_samples, n_features).
+            y:               Target class labels (shape: n_samples,).
+            training_config: Optional VQCTrainingConfig or dict. If provided, runs
+                             the optimizer training loop. If None, only initializes
+                             parameters (no training — Day 24 behavior preserved).
+            X_val:           Optional explicit validation features.
+            y_val:           Optional explicit validation labels.
 
         Returns:
-            self: Fitted VQCClassifier instance.
+            self: Fitted (and optionally trained) VQCClassifier instance.
 
         Raises:
             ValueError: If input dimensions mismatch, labels are invalid, or < 2 classes.
-            TypeError: If input types are non-numeric.
+            TypeError:  If input types are non-numeric.
         """
         t0 = time.perf_counter()
 
@@ -326,17 +362,105 @@ class VQCClassifier:
 
         self.is_binary_ = (self.n_classes_ == 2)
 
-        # Fit the VQC's internal AngleEncoder on training data ONLY
-        self.vqc.encoder.fit(X_arr, feature_names=feat_names)
+        # Reset training history attributes
+        self.history_: Optional[VQCTrainingResult] = None
+        self.training_loss_: List[float] = []
+        self.validation_loss_: List[Optional[float]] = []
+        self.n_epochs_: int = 0
+        self.best_epoch_: int = 0
+        self.converged_: bool = False
+        self.optimizer_metadata_: Dict[str, Any] = {}
 
-        # Initialize variational quantum circuit weights
-        self.weights_ = self.vqc.init_weights(seed=self.config.seed)
+        if training_config is None:
+            # ---------------------------------------------------------------
+            # Day 24 behavior: Initialize parameters only (no training loop)
+            # ---------------------------------------------------------------
+            t_enc_start = time.perf_counter()
+            # Fit AngleEncoder on all provided training data
+            self.vqc.encoder.fit(X_arr, feature_names=feat_names)
+            self.encoding_time_ = time.perf_counter() - t_enc_start
 
-        # If multiclass, initialize classical linear head: W in (K, n_qubits), b in (K,)
+            # Initialize weights
+            self.weights_ = self.vqc.init_weights(seed=self.config.seed)
+
+            # If multiclass, initialize classical linear head: W in (K, n_qubits), b in (K,)
+            if not self.is_binary_:
+                rng_seed = self.config.head_seed if self.config.head_seed is not None else self.config.seed
+                rng = np.random.default_rng(rng_seed)
+                scale = 1.0 / math.sqrt(self.config.n_qubits)
+                self.head_weights_ = rng.normal(0.0, scale, size=(self.n_classes_, self.config.n_qubits)).astype(np.float64)
+                self.head_bias_ = np.zeros(self.n_classes_, dtype=np.float64)
+            else:
+                self.head_weights_ = None
+                self.head_bias_ = None
+
+            self.n_features_in_ = n_features
+            self.n_samples_in_ = n_samples
+            self.feature_names_in_ = feat_names
+            self.is_fitted_ = True
+            self.training_time_ = 0.0
+            self.total_fit_time_ = time.perf_counter() - t0
+            return self
+
+        # -------------------------------------------------------------------
+        # Day 25/26 behavior: Training loop with strict leakage-safe splitting & reproducible seeds
+        # -------------------------------------------------------------------
+        if isinstance(training_config, dict):
+            tcfg = VQCTrainingConfig(**training_config)
+        elif isinstance(training_config, VQCTrainingConfig):
+            tcfg = training_config
+        else:
+            raise TypeError(
+                f"training_config must be a VQCTrainingConfig or dict, "
+                f"got {type(training_config).__name__}."
+            )
+
+        # Derive independent reproducible seeds from master seed
+        effective_master_seed = tcfg.random_state if tcfg.random_state is not None else self.config.seed
+        s_init, s_shuffle, s_val = derive_reproducible_seeds(effective_master_seed)
+
+        y_encoded = self.label_encoder.transform(y_arr).astype(np.int32)
+
+        # Step 1: Split raw training input into training and validation subsets FIRST
+        if X_val is not None and y_val is not None:
+            X_train_raw = X_arr
+            y_train_enc = y_encoded
+            X_val_arr, _ = self._validate_and_extract_features(X_val, is_fit=False)
+            y_val_arr = self._validate_target(y_val, expected_len=len(X_val_arr))
+            X_val_raw = X_val_arr
+            y_val_enc = self.label_encoder.transform(y_val_arr).astype(np.int32)
+        elif tcfg.validation_split > 0.0:
+            X_train_raw, X_val_raw, y_train_enc, y_val_enc = _make_validation_split(
+                X_arr, y_encoded, tcfg.validation_split, tcfg.random_state
+            )
+            if len(X_val_raw) == 0:
+                X_val_raw = None
+                y_val_enc = None
+        else:
+            X_train_raw = X_arr
+            y_train_enc = y_encoded
+            X_val_raw = None
+            y_val_enc = None
+
+        # Step 2: Fit AngleEncoder exclusively on the training subset
+        t_enc_start = time.perf_counter()
+        self.vqc.encoder.fit(X_train_raw, feature_names=feat_names)
+
+        # Step 3: Transform both subsets using that fitted encoder
+        X_train_angles = self.vqc.encoder.transform(X_train_raw)
+        if X_val_raw is not None:
+            X_val_angles = self.vqc.encoder.transform(X_val_raw)
+        else:
+            X_val_angles = None
+        self.encoding_time_ = time.perf_counter() - t_enc_start
+
+        # Initialize variational quantum circuit weights using s_init
+        self.weights_ = self.vqc.init_weights(seed=s_init)
+
+        # If multiclass, initialize classical linear head using s_init (or head_seed if set)
         if not self.is_binary_:
-            rng_seed = self.config.head_seed if self.config.head_seed is not None else self.config.seed
+            rng_seed = self.config.head_seed if self.config.head_seed is not None else s_init
             rng = np.random.default_rng(rng_seed)
-            # Xavier/Glorot-like initialization for linear head
             scale = 1.0 / math.sqrt(self.config.n_qubits)
             self.head_weights_ = rng.normal(0.0, scale, size=(self.n_classes_, self.config.n_qubits)).astype(np.float64)
             self.head_bias_ = np.zeros(self.n_classes_, dtype=np.float64)
@@ -347,9 +471,73 @@ class VQCClassifier:
         self.n_features_in_ = n_features
         self.n_samples_in_ = n_samples
         self.feature_names_in_ = feat_names
-        self.is_fitted_ = True
 
-        self.training_time_ = time.perf_counter() - t0
+        # Step 4 & 5: Train using only the transformed training subset & evaluate validation loss
+        trainer = VQCTrainer(
+            vqc=self.vqc,
+            is_binary=self.is_binary_,
+            n_classes=self.n_classes_,
+            readout_wire=self.config.readout_wire,
+            training_config=tcfg,
+            init_seed=s_init,
+            shuffle_seed=s_shuffle,
+            val_seed=s_val,
+        )
+
+        t_train_start = time.perf_counter()
+        try:
+            final_weights, final_hw, final_hb, result = trainer.fit(
+                X_train=X_train_angles,
+                y_encoded=y_train_enc,
+                initial_weights=self.weights_,
+                initial_head_w=self.head_weights_,
+                initial_head_b=self.head_bias_,
+                X_val=X_val_angles if X_val_angles is not None else (np.empty((0, self.config.n_qubits)) if tcfg.validation_split > 0.0 else None),
+                y_val_encoded=y_val_enc if y_val_enc is not None else (np.empty(0, dtype=np.int32) if tcfg.validation_split > 0.0 else None),
+                init_seed=s_init,
+                shuffle_seed=s_shuffle,
+                val_seed=s_val,
+            )
+        except VQCTrainingError as err:
+            self.is_fitted_ = False
+            self.training_time_ = time.perf_counter() - t_train_start
+            self.total_fit_time_ = time.perf_counter() - t0
+            self.history_ = err.result
+            if err.result is not None:
+                if isinstance(err.result.partial_history, dict):
+                    self.training_loss_ = err.result.partial_history.get("train_loss", [])
+                    self.validation_loss_ = err.result.partial_history.get("val_loss", [])
+                elif isinstance(err.result.partial_history, list):
+                    self.training_loss_ = list(err.result.partial_history)
+                    self.validation_loss_ = []
+                else:
+                    self.training_loss_ = []
+                    self.validation_loss_ = []
+                self.n_epochs_ = err.result.n_epochs_completed
+                self.best_epoch_ = err.result.best_epoch
+                self.converged_ = False
+                self.optimizer_metadata_ = err.result.optimizer_metadata
+            raise
+
+        self.training_time_ = time.perf_counter() - t_train_start
+        self.total_fit_time_ = time.perf_counter() - t0
+
+        # Update parameters with trained values
+        self.weights_ = final_weights
+        if not self.is_binary_:
+            self.head_weights_ = final_hw
+            self.head_bias_ = final_hb
+
+        # Store training history
+        self.history_ = result
+        self.training_loss_ = result.train_loss_history
+        self.validation_loss_ = result.val_loss_history
+        self.n_epochs_ = result.n_epochs_completed
+        self.best_epoch_ = result.best_epoch
+        self.converged_ = result.converged
+        self.optimizer_metadata_ = result.optimizer_metadata
+
+        self.is_fitted_ = True
         return self
 
     # -----------------------------------------------------------------------
@@ -469,14 +657,32 @@ class VQCClassifier:
         base_cfg["n_classes"] = self.n_classes_
         base_cfg["is_binary"] = self.is_binary_
         base_cfg["classes"] = self.classes_.tolist() if self.is_fitted_ else []
+        base_cfg["n_epochs"] = self.n_epochs_
+        base_cfg["best_epoch"] = self.best_epoch_
+        base_cfg["converged"] = self.converged_
         return base_cfg
 
-    def get_timing(self) -> Dict[str, float]:
-        """Return training and cumulative inference elapsed wall-clock times in seconds."""
+    def get_timing(self) -> Dict[str, Any]:
+        """Return training, encoding, and cumulative inference elapsed wall-clock times in seconds."""
         return {
             "training_time_seconds": float(self.training_time_),
+            "encoding_time_seconds": float(self.encoding_time_),
+            "total_fit_time_seconds": float(self.total_fit_time_),
             "inference_time_seconds": float(self.inference_time_),
+            "n_epochs": self.n_epochs_,
+            "optimizer_metadata": self.optimizer_metadata_,
         }
+
+    def get_training_history(self) -> Optional[Dict[str, Any]]:
+        """
+        Return the full training history as a JSON-serializable dictionary.
+
+        Returns:
+            dict if training was performed, or None if only initialized.
+        """
+        if self.history_ is None:
+            return None
+        return self.history_.to_dict()
 
     # -----------------------------------------------------------------------
     # Internal Validation Helpers

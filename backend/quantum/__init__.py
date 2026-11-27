@@ -73,6 +73,45 @@ from backend.quantum.vqc_classifier import (
     expectation_to_binary_proba,
     softmax,
 )
+from backend.quantum.vqc_evaluation import (
+    VQCExperimentResult,
+    VQCRepeatedExperimentResult,
+    calculate_vqc_parameter_count,
+    compute_dataset_fingerprint,
+    evaluate_vqc_experiment,
+    evaluate_vqc_repeated_experiment,
+    validate_matched_inputs,
+)
+from backend.quantum.feature_maps import (
+    ZZFeatureMap,
+    ZZFeatureMapConfig,
+)
+from backend.quantum.quantum_kernel import (
+    DEFAULT_FEATURE_MAP,
+    DEFAULT_INTERACTION,
+    VALID_FEATURE_MAPS,
+    VALID_INTERACTIONS,
+    QuantumFidelityKernel,
+    QuantumKernelConfig,
+    build_z_feature_map,
+    build_zz_feature_map,
+    get_entanglement_pairs,
+)
+from backend.quantum.vqc_repeated_runs import (
+    VQCRunRecord,
+    VQCRepeatedRunResult,
+    run_vqc_repeated,
+)
+from backend.quantum.vqc_trainer import (
+    VQCNumericalError,
+    VQCTrainer,
+    VQCTrainingConfig,
+    VQCTrainingError,
+    VQCTrainingResult,
+    binary_cross_entropy_loss,
+    derive_reproducible_seeds,
+    multiclass_cross_entropy_loss,
+)
 
 __all__ = [
     # Devices
@@ -110,9 +149,39 @@ __all__ = [
     "VQCClassifierConfig",
     "expectation_to_binary_proba",
     "softmax",
-    "DEFAULT_ROTATION",
-    "DEFAULT_ANGLE_RANGE",
-    "VALID_ROTATIONS",
+    # VQC Training Interface (Day 25 & 26)
+    "VQCTrainer",
+    "VQCTrainingConfig",
+    "VQCTrainingResult",
+    "VQCTrainingError",
+    "VQCNumericalError",
+    "derive_reproducible_seeds",
+    "binary_cross_entropy_loss",
+    "multiclass_cross_entropy_loss",
+    # VQC Repeated Runs (Day 26)
+    "run_vqc_repeated",
+    "VQCRunRecord",
+    "VQCRepeatedRunResult",
+    # VQC Evaluation & Timing (Day 27)
+    "VQCExperimentResult",
+    "VQCRepeatedExperimentResult",
+    "calculate_vqc_parameter_count",
+    "compute_dataset_fingerprint",
+    "evaluate_vqc_experiment",
+    "evaluate_vqc_repeated_experiment",
+    "validate_matched_inputs",
+    # Quantum Fidelity Kernel & Feature Maps (Day 29 & 30)
+    "QuantumKernelConfig",
+    "QuantumFidelityKernel",
+    "ZZFeatureMap",
+    "ZZFeatureMapConfig",
+    "build_zz_feature_map",
+    "build_z_feature_map",
+    "get_entanglement_pairs",
+    "DEFAULT_FEATURE_MAP",
+    "VALID_FEATURE_MAPS",
+    "DEFAULT_INTERACTION",
+    "VALID_INTERACTIONS",
     # Circuits & Verification
     "build_ry_rotation_circuit",
     "build_single_qubit_rotation_circuit",

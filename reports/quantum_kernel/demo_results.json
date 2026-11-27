@@ -1,0 +1,41 @@
+{
+  "timestamp_utc": "2026-11-27T05:58:41.219934+00:00",
+  "simulator_backend": "PennyLane default.qubit",
+  "two_qubit_pair_evaluation": {
+    "n_qubits": 2,
+    "self_fidelity": 0.9999999999999984,
+    "self_error": 1.5543122344752192e-15,
+    "cross_fidelity": 0.07611426382103814,
+    "reverse_fidelity": 0.07611426382103814,
+    "symmetry_difference": 0.0
+  },
+  "four_qubit_gram_matrix": {
+    "n_qubits": 4,
+    "n_samples": 15,
+    "shape": [
+      15,
+      15
+    ],
+    "construction_time_seconds": 0.08720210000046791,
+    "max_diagonal_error": 0.0,
+    "symmetry_error": 0.0,
+    "min_fidelity": 0.0011860650908798475,
+    "max_fidelity": 1.0,
+    "min_eigenvalue": 0.5282031724794535,
+    "max_eigenvalue": 1.8412899734340678,
+    "is_positive_semidefinite": true
+  },
+  "four_qubit_cross_kernel": {
+    "n_qubits": 4,
+    "n_test_samples": 8,
+    "n_train_samples": 15,
+    "shape": [
+      8,
+      15
+    ],
+    "computation_time_seconds": 0.21119140000064363,
+    "transpose_symmetry_error": 1.1102230246251565e-16,
+    "min_fidelity": 0.001109632704227519,
+    "max_fidelity": 0.3849905476393668
+  }
+}
