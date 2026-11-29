@@ -81,7 +81,7 @@ QUANTUM_SIMMULATOR/
 │       ├── experiment_config.schema.json
 │       ├── experiment_result.schema.json
 │       └── experiment_state.schema.json
-├── tests/                  # Pytest test suite (1017 automated tests)
+├── tests/                  # Pytest test suite (1525 automated tests)
 ├── reports/                # Generated dataset profiles, tables, and figures
 │   └── dataset_profiles/
 │       ├── breast_cancer/
@@ -129,6 +129,12 @@ Detailed project planning, technical architecture, and acceptance criteria are m
 - [Quantum Kernel Resource Management](docs/QUANTUM_KERNEL_RESOURCE_MANAGEMENT.md) — Quantum Gram matrix caching, deterministic SHA-256 fingerprinting, stratified subsampling, sample caps, and memory guardrails.
 - [Quantum Kernel SVM Evaluation](docs/QUANTUM_KERNEL_SVM_EVALUATION.md) — Day 34 structured evaluation on Breast Cancer and Wine, qubit/repetition matrix, matched classical baselines, kernel diagnostics, and scalability analysis.
 - [Fair Classical-Quantum Comparison](docs/FAIR_CLASSICAL_QUANTUM_COMPARISON.md) — Day 35 integrated benchmark comparison across Mode A (Matched Reduced Features), Mode B (Quantum-Limited Features), and Mode C (Best Practical Configuration).
+- [Trainability Visualizations](docs/TRAINABILITY_VISUALIZATIONS.md) — Day 41 interactive Plotly visualization suite for qubit-scaling, depth-entanglement, norm distributions, per-layer statistics, and VQC convergence curves.
+- [VQC Trainability Findings](docs/TRAINABILITY_FINDINGS.md) — Day 42 research synthesis and findings summary across the Days 36–41 trainability campaign.
+- [Trainability Comprehensive Report](reports/trainability/TRAINABILITY_FINDINGS_REPORT.md) — Formal 13-section research report on VQC gradient landscapes, causal cone dynamics, and barren plateau analysis.
+- [REST API Architecture & Design](docs/API_DESIGN.md) — Day 43 FastAPI application architecture, Pydantic schemas, server-side validation guardrails, and CORS configuration.
+- [Experiment Execution API](docs/EXPERIMENT_API.md) — Day 45 asynchronous experiment submission, worker execution, progress telemetry, and cancellation.
+- [Experiment Persistence & Exports](docs/EXPERIMENT_PERSISTENCE.md) — Day 46 durable SQLite storage, migrations, history API, and CSV/JSON exports with formula injection safeguards.
 - [JSON Schemas](docs/schemas/) — Formal Draft 2020-12 validation schemas for configuration, results, and execution state.
 - [MVP Scope](docs/MVP_SCOPE.md) — Formal specifications for datasets, models, trainability analysis, fair comparison modes, and documented research limitations.
 - [Development Backlog](docs/DEVELOPMENT_BACKLOG.md) — Actionable 12-epic development task backlog prioritized across the 8-week schedule.
@@ -184,6 +190,18 @@ pip install -r requirements.txt
 ```bash
 python -m pytest tests/ -v
 ```
+
+### 6. Run the FastAPI Development Server
+
+```bash
+# Start backend API on http://127.0.0.1:8000
+python -m uvicorn backend.api.main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+- **Interactive Swagger UI:** [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+- **ReDoc Documentation:** [http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc)
+- **Health Endpoint:** [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health)
+- **Dataset API (Day 44):** Full RESTful dataset operations (`/builtin`, `/upload`, `/select-target`, `/validate`, `/profile`, `/{id}`, `DELETE /{id}`). See [docs/DATASET_API.md](docs/DATASET_API.md).
 
 ---
 

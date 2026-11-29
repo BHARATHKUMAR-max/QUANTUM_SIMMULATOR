@@ -46,6 +46,13 @@ reports/quantum_kernel/cache/
 *.log
 logs/
 
+# ----- SQLite local runtime databases -----
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
 # ----- Node / Frontend -----
 node_modules/
 frontend/dist/

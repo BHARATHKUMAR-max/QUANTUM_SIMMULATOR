@@ -1,0 +1,55 @@
+{
+  "generated_at": "2026-11-29T07:54:54.493756+00:00",
+  "output_directory": "reports/trainability/visualizations",
+  "source_data": {
+    "day_39_qubit_scaling": {
+      "path": "reports/trainability/qubit_scaling",
+      "trials_loaded": 150
+    },
+    "day_40_depth_entanglement": {
+      "path": "reports/trainability/depth_entanglement",
+      "trials_loaded": 240
+    },
+    "vqc_dataset_validation": {
+      "path": "reports/vqc_dataset_validation",
+      "runs_loaded": 6
+    }
+  },
+  "charts": [
+    {
+      "filename": "gradient_variance_vs_qubits.html",
+      "description": "Chart A: Gradient Variance vs Qubit Count (Day 39)",
+      "size_bytes": 12108
+    },
+    {
+      "filename": "gradient_variance_vs_depth.html",
+      "description": "Chart B: Gradient Variance vs Circuit Depth (Day 40)",
+      "size_bytes": 10879
+    },
+    {
+      "filename": "gradient_norm_distributions.html",
+      "description": "Chart C: Gradient Norm Distributions Across Initializations",
+      "size_bytes": 20425
+    },
+    {
+      "filename": "layer_gradient_statistics.html",
+      "description": "Chart D: Per-Layer Gradient Statistics",
+      "size_bytes": 11128
+    },
+    {
+      "filename": "vqc_loss_convergence.html",
+      "description": "Chart E: VQC Training & Validation Loss Convergence Curves",
+      "size_bytes": 25276
+    },
+    {
+      "filename": "initialization_comparison.html",
+      "description": "Chart F: Individual Initialization Trial Inspector",
+      "size_bytes": 107452
+    }
+  ],
+  "static_export_status": {
+    "kaleido_installed": false,
+    "note": "Static PNG export skipped (kaleido not installed). Interactive HTML files with embedded Plotly CDN provide full fidelity."
+  },
+  "disclaimer": "Classical Statevector Simulation (default.qubit) | Analytical reverse Heisenberg causal cones"
+}
