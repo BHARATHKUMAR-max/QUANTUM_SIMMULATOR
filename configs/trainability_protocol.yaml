@@ -1,0 +1,284 @@
+# =============================================================================
+# configs/trainability_protocol.yaml
+# ------------------------------------
+# Protocol configuration for the VQC Trainability and Barren Plateau
+# Investigation (Day 36 — QML Benchmark Studio).
+#
+# DO NOT execute the full 1,200-trial sweep directly from this file.
+# This configuration encodes the DESIGN of the protocol; individual
+# trials are executed on demand via trainability_protocol.py.
+#
+# Scientific note: This is a protocol-design milestone. All experimental
+# results use small synthetic circuits. The full sweep is planned but not
+# executed in Day 36.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Experiment Identity
+# -----------------------------------------------------------------------------
+experiment_name: "VQC Trainability and Barren Plateau Protocol"
+project: "QML Benchmark Studio"
+day: 36
+version: "1.0.0"
+
+# -----------------------------------------------------------------------------
+# Track A — Architecture-Only Sweep
+#
+# Independent variables: n_qubits, depth, entanglement, init_seed
+# Controlled variables:  rotation_gates, objective, observable, device,
+#                        gradient_method, shots, n_initializations
+# Recorded metadata:     PennyLane version, NumPy version, Python version,
+#                        param_shape, n_params, timestamp
+# Dependent measurements: gradient_vector, l2_norm, mean_abs, variance,
+#                          std_dev, median_norm, IQR, fraction_near_zero,
+#                          per_layer_stats
+# -----------------------------------------------------------------------------
+track_a:
+  name: "architecture_only"
+  description: >
+    Dataset-independent gradient measurement. No feature encoding, no dataset inputs.
+    Observable: qml.expval(qml.PauliZ(0))
+    Objective:  cost = (1.0 - expval_z) / 2.0
+
+  # --- Independent variables ---
+  qubit_counts: [2, 4, 6, 8, 10]       # 5 values
+  depths: [1, 2, 3, 4]                 # 4 values
+  entanglement_patterns:
+    - linear
+    - circular                          # 2 values
+
+  # Total architecture configurations: 5 × 4 × 2 = 40
+  n_architecture_configs: 40
+
+  # --- Controlled variables ---
+  rotation_gates: "RX+RY+RZ"           # 3 gates per qubit per layer (controlled)
+  n_initializations: 30                # Random initializations per architecture
+  base_seed: 42                        # Master seed for initialization derivation
+
+  # Total planned trials: 40 × 30 = 1,200 (DO NOT execute all in Day 36)
+  n_total_trials_planned: 1200
+
+  # --- Observable and objective ---
+  observable: "qml.expval(qml.PauliZ(0))"
+  objective: "cost = (1.0 - expval_z) / 2.0"
+  objective_range: [0.0, 1.0]
+
+  # --- Initialization protocol ---
+  initialization:
+    distribution: "uniform"
+    low: 0.0
+    high: 6.283185307179586   # 2 * pi
+    description: "theta_i ~ U(0, 2*pi), independently per parameter per trial"
+    rng_type: "numpy.random.default_rng (local, never modifies global state)"
+
+  # --- Gradient computation ---
+  gradient_method: "parameter_shift"
+  device: "default.qubit"
+  shots: null                           # Analytic statevector (null = exact)
+
+  # --- Architecture configurations (all 40 listed for reference) ---
+  all_configurations:
+    # 2 qubits
+    - { n_qubits: 2,  depth: 1, entanglement: linear,   rotation_gates: "RX+RY+RZ", n_params: 6  }
+    - { n_qubits: 2,  depth: 1, entanglement: circular,  rotation_gates: "RX+RY+RZ", n_params: 6  }
+    - { n_qubits: 2,  depth: 2, entanglement: linear,   rotation_gates: "RX+RY+RZ", n_params: 12 }
+    - { n_qubits: 2,  depth: 2, entanglement: circular,  rotation_gates: "RX+RY+RZ", n_params: 12 }
+    - { n_qubits: 2,  depth: 3, entanglement: linear,   rotation_gates: "RX+RY+RZ", n_params: 18 }
+    - { n_qubits: 2,  depth: 3, entanglement: circular,  rotation_gates: "RX+RY+RZ", n_params: 18 }
+    - { n_qubits: 2,  depth: 4, entanglement: linear,   rotation_gates: "RX+RY+RZ", n_params: 24 }
+    - { n_qubits: 2,  depth: 4, entanglement: circular,  rotation_gates: "RX+RY+RZ", n_params: 24 }
+    # 4 qubits
+    - { n_qubits: 4,  depth: 1, entanglement: linear,   rotation_gates: "RX+RY+RZ", n_params: 12 }
+    - { n_qubits: 4,  depth: 1, entanglement: circular,  rotation_gates: "RX+RY+RZ", n_params: 12 }
+    - { n_qubits: 4,  depth: 2, entanglement: linear,   rotation_gates: "RX+RY+RZ", n_params: 24 }
+    - { n_qubits: 4,  depth: 2, entanglement: circular,  rotation_gates: "RX+RY+RZ", n_params: 24 }
+    - { n_qubits: 4,  depth: 3, entanglement: linear,   rotation_gates: "RX+RY+RZ", n_params: 36 }
+    - { n_qubits: 4,  depth: 3, entanglement: circular,  rotation_gates: "RX+RY+RZ", n_params: 36 }
+    - { n_qubits: 4,  depth: 4, entanglement: linear,   rotation_gates: "RX+RY+RZ", n_params: 48 }
+    - { n_qubits: 4,  depth: 4, entanglement: circular,  rotation_gates: "RX+RY+RZ", n_params: 48 }
+    # 6 qubits
+    - { n_qubits: 6,  depth: 1, entanglement: linear,   rotation_gates: "RX+RY+RZ", n_params: 18 }
+    - { n_qubits: 6,  depth: 1, entanglement: circular,  rotation_gates: "RX+RY+RZ", n_params: 18 }
+    - { n_qubits: 6,  depth: 2, entanglement: linear,   rotation_gates: "RX+RY+RZ", n_params: 36 }
+    - { n_qubits: 6,  depth: 2, entanglement: circular,  rotation_gates: "RX+RY+RZ", n_params: 36 }
+    - { n_qubits: 6,  depth: 3, entanglement: linear,   rotation_gates: "RX+RY+RZ", n_params: 54 }
+    - { n_qubits: 6,  depth: 3, entanglement: circular,  rotation_gates: "RX+RY+RZ", n_params: 54 }
+    - { n_qubits: 6,  depth: 4, entanglement: linear,   rotation_gates: "RX+RY+RZ", n_params: 72 }
+    - { n_qubits: 6,  depth: 4, entanglement: circular,  rotation_gates: "RX+RY+RZ", n_params: 72 }
+    # 8 qubits
+    - { n_qubits: 8,  depth: 1, entanglement: linear,   rotation_gates: "RX+RY+RZ", n_params: 24 }
+    - { n_qubits: 8,  depth: 1, entanglement: circular,  rotation_gates: "RX+RY+RZ", n_params: 24 }
+    - { n_qubits: 8,  depth: 2, entanglement: linear,   rotation_gates: "RX+RY+RZ", n_params: 48 }
+    - { n_qubits: 8,  depth: 2, entanglement: circular,  rotation_gates: "RX+RY+RZ", n_params: 48 }
+    - { n_qubits: 8,  depth: 3, entanglement: linear,   rotation_gates: "RX+RY+RZ", n_params: 72 }
+    - { n_qubits: 8,  depth: 3, entanglement: circular,  rotation_gates: "RX+RY+RZ", n_params: 72 }
+    - { n_qubits: 8,  depth: 4, entanglement: linear,   rotation_gates: "RX+RY+RZ", n_params: 96 }
+    - { n_qubits: 8,  depth: 4, entanglement: circular,  rotation_gates: "RX+RY+RZ", n_params: 96 }
+    # 10 qubits
+    - { n_qubits: 10, depth: 1, entanglement: linear,   rotation_gates: "RX+RY+RZ", n_params: 30 }
+    - { n_qubits: 10, depth: 1, entanglement: circular,  rotation_gates: "RX+RY+RZ", n_params: 30 }
+    - { n_qubits: 10, depth: 2, entanglement: linear,   rotation_gates: "RX+RY+RZ", n_params: 60 }
+    - { n_qubits: 10, depth: 2, entanglement: circular,  rotation_gates: "RX+RY+RZ", n_params: 60 }
+    - { n_qubits: 10, depth: 3, entanglement: linear,   rotation_gates: "RX+RY+RZ", n_params: 90 }
+    - { n_qubits: 10, depth: 3, entanglement: circular,  rotation_gates: "RX+RY+RZ", n_params: 90 }
+    - { n_qubits: 10, depth: 4, entanglement: linear,   rotation_gates: "RX+RY+RZ", n_params: 120 }
+    - { n_qubits: 10, depth: 4, entanglement: circular,  rotation_gates: "RX+RY+RZ", n_params: 120 }
+
+# -----------------------------------------------------------------------------
+# Track B — Dataset-Dependent Sweep
+#
+# Independent variable: dataset_size
+# Fixed (controlled): n_qubits, depth, entanglement, rotation_gates,
+#                     encoding_rotation, preprocessing, feature_selection,
+#                     objective, optimizer, device
+# Strictly separate: test data never included in gradient computation
+# -----------------------------------------------------------------------------
+track_b:
+  name: "dataset_dependent"
+  description: >
+    Dataset-dependent gradient measurement using existing binary/multiclass
+    objectives and angle encoding. Quantum circuit gradients are NEVER mixed
+    with classical head gradients.
+
+  # --- Dataset-size sweep (independent variable) ---
+  dataset_sizes: [16, 32, 64, 128]
+  datasets:
+    - breast_cancer    # Binary classification
+    - wine             # Multiclass (3 classes)
+
+  # --- Fixed architecture (controlled variables) ---
+  fixed_n_qubits: 4
+  fixed_depth: 2
+  fixed_entanglement: "linear"
+  fixed_rotation_gates: "RX+RY+RZ"
+
+  # --- Encoding (controlled variable) ---
+  encoding_rotation: "RY"
+
+  # --- Objectives (controlled, using existing implementations) ---
+  binary_objective: "binary_cross_entropy (existing, Day 24 implementation)"
+  multiclass_objective: "categorical_cross_entropy (existing, with softmax head)"
+
+  # --- Gradient separation (scientific requirement) ---
+  gradient_separation:
+    quantum_grads: "dL/d(theta_i) for circuit parameters only"
+    head_w_grads:  "dL/d(W_head) for linear head weights (multiclass only)"
+    head_b_grads:  "dL/d(b_head) for linear head bias (multiclass only)"
+    never_mix: true
+
+  # --- Gradient measurement granularity ---
+  gradient_granularity:
+    - per_example:  "Gradient computed on a single data point"
+    - full_batch:   "Gradient computed on the full training subset"
+    - minibatch:    "Gradient computed on a random minibatch"
+
+  # --- Controls ---
+  n_initializations: 30
+  base_seed: 42
+  gradient_method: "parameter_shift"
+  device: "default.qubit"
+  shots: null
+
+# -----------------------------------------------------------------------------
+# Gradient Statistics Definitions
+# -----------------------------------------------------------------------------
+gradient_statistics:
+
+  # Per-initialization statistics (computed for each single initialization trial)
+  per_initialization:
+    - name: "gradient_vector"
+      description: "Full flat gradient vector d(cost)/d(theta)"
+    - name: "l2_norm"
+      description: "||grad||_2 = sqrt(sum(g_i^2)) over finite components"
+    - name: "mean_abs"
+      description: "mean(|g_i|) over finite components"
+    - name: "max_abs"
+      description: "max(|g_i|) over finite components"
+    - name: "min_abs"
+      description: "min(|g_i|) over finite components"
+    - name: "std_dev"
+      description: "std(g_i) over finite components"
+    - name: "variance"
+      description: "var(g_i) over finite components"
+    - name: "fraction_near_zero"
+      description: "fraction of finite |g_i| < near_zero_threshold"
+    - name: "n_params"
+      description: "Total number of gradient components"
+    - name: "n_finite"
+      description: "Number of finite gradient components"
+    - name: "n_non_finite"
+      description: "Number of NaN or Inf gradient components"
+
+  # Across-initialization statistics (aggregated over n_initializations)
+  across_initializations:
+    - name: "mean_norm"
+      description: "Mean of l2_norm across initializations"
+    - name: "std_norm"
+      description: "Standard deviation of l2_norm across initializations"
+    - name: "median_norm"
+      description: "Median of l2_norm across initializations"
+    - name: "iqr_norm"
+      description: "Interquartile range (Q75 - Q25) of l2_norm"
+    - name: "mean_abs_grad"
+      description: "Mean of mean_abs across initializations"
+    - name: "variance_of_mean_abs"
+      description: "Variance of mean_abs across initializations"
+    - name: "fraction_near_zero_initializations"
+      description: "Fraction of initializations where majority of gradients are near zero"
+    - name: "mean_fraction_near_zero"
+      description: "Mean of fraction_near_zero across initializations"
+
+  # Per-layer statistics
+  per_layer:
+    - name: "l2_norm"
+      description: "L2 norm of gradient sub-vector for each variational layer"
+    - name: "mean_abs"
+      description: "Mean absolute gradient value within each layer"
+    - name: "std_dev"
+      description: "Standard deviation of gradient components within each layer"
+    - name: "fraction_near_zero"
+      description: "Fraction of near-zero gradient components within each layer"
+
+  # Thresholds and constants
+  near_zero_gradient_threshold: 0.001   # 1e-3
+
+# -----------------------------------------------------------------------------
+# Interpretation Criteria
+# -----------------------------------------------------------------------------
+interpretation:
+  barren_plateau_indicator: >
+    Observed gradient behaviour is consistent with a barren plateau under the
+    tested architecture, initialization and objective.
+
+  NOT_allowed_claims:
+    - "quantum advantage"
+    - "quantum speedup"
+    - "universal proof of barren plateau"
+    - "definitive gradient vanishing"
+
+  scientific_limitations:
+    - "Classical simulator experiments only — no actual quantum hardware"
+    - "Result scope is limited to: tested qubit counts, depths, entanglement patterns, rotation sequences"
+    - "Single objective function (Track A: (1-Z)/2)"
+    - "Uniform random initialization only — alternative distributions not tested"
+    - "30 initializations per architecture — statistical power is limited"
+
+# -----------------------------------------------------------------------------
+# Reproducibility Requirements
+# -----------------------------------------------------------------------------
+reproducibility:
+  seed_derivation: "numpy.random.SeedSequence — independent streams per trial"
+  rng_type: "numpy.random.default_rng (local, never global state)"
+  no_global_state_mutation: true
+  record_per_trial:
+    - init_seed
+    - param_shape
+    - n_params
+    - distribution
+    - rotation_gates
+    - entanglement
+    - n_qubits
+    - depth
+    - pennylane_version
+    - numpy_version
+    - python_version

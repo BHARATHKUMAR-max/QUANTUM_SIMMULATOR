@@ -1,0 +1,102 @@
+{
+  "shapes": {
+    "K_train_train": [
+      20,
+      20
+    ],
+    "K_test_train": [
+      10,
+      20
+    ]
+  },
+  "n_train": 20,
+  "n_test": 10,
+  "n_train_entries": 210,
+  "n_test_entries": 200,
+  "timing": {
+    "training_matrix_time_seconds": 0.046501,
+    "test_matrix_time_seconds": 0.022765,
+    "total_matrix_time_seconds": 0.069313
+  },
+  "kernel_config": {
+    "n_qubits": 4,
+    "feature_map": "zz",
+    "entanglement": "linear",
+    "scaling_range": null,
+    "rotation_scaling": 2.0,
+    "device_name": "default.qubit",
+    "seed": null,
+    "reps": 1,
+    "interaction_type": "havlicek",
+    "fitted": true,
+    "backend": "PennyLane"
+  },
+  "device_metadata": {
+    "device_name": "default.qubit",
+    "n_qubits": 4,
+    "feature_map": "zz",
+    "reps": 1,
+    "entanglement": "linear",
+    "interaction_type": "havlicek",
+    "rotation_scaling": 2.0,
+    "scaling_range": null,
+    "statevector_evaluations_training": 20,
+    "statevector_evaluations_test": 10,
+    "total_statevector_evaluations": 30,
+    "note_on_execution_counts": "statevector_evaluations counts one forward pass per sample. PennyLane device_executions may differ; use qml.Tracker to measure precisely."
+  },
+  "validation": {
+    "training_shape_ok": true,
+    "test_shape_ok": true,
+    "training_symmetric": true,
+    "training_diagonal_unit": true,
+    "training_finite": true,
+    "test_finite": true,
+    "training_range_ok": true,
+    "test_range_ok": true,
+    "max_symmetry_error": 0.0,
+    "max_diagonal_error": 0.0,
+    "training_min": 2.0519982451995308e-05,
+    "training_max": 1.0,
+    "test_min": 0.00044170198831430346,
+    "test_max": 0.9344687340214856,
+    "passed": true,
+    "failures": [],
+    "atol_symmetry": 1e-06,
+    "atol_diagonal": 1e-06,
+    "atol_range": 1e-06
+  },
+  "execution_metadata": {
+    "n_train": 20,
+    "n_test": 10,
+    "n_qubits": 4,
+    "train_sample_cap": 200,
+    "training_matrix_time_seconds": 0.046501,
+    "test_matrix_time_seconds": 0.022765,
+    "total_matrix_time_seconds": 0.069313,
+    "K_train_train_shape": [
+      20,
+      20
+    ],
+    "K_test_train_shape": [
+      10,
+      20
+    ],
+    "n_train_entries": 210,
+    "n_test_entries": 200,
+    "validation_passed": true
+  },
+  "dataset": {
+    "name": "breast_cancer",
+    "n_train": 20,
+    "n_test": 10,
+    "n_features": 4,
+    "n_qubits": 4,
+    "feature_map": "zz",
+    "reps": 1,
+    "entanglement": "linear",
+    "random_state": 42
+  },
+  "wall_time_seconds": 0.0694,
+  "progress_steps": 32
+}

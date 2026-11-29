@@ -124,6 +124,11 @@ Detailed project planning, technical architecture, and acceptance criteria are m
 - [VQC Dataset Validation](docs/VQC_DATASET_VALIDATION.md) — End-to-end VQC validation across Breast Cancer Wisconsin Diagnostic and Wine datasets, convergence trajectories, and execution timing benchmarks.
 - [Quantum Fidelity Kernel](docs/QUANTUM_FIDELITY_KERNEL.md) — Reusable PennyLane quantum state fidelity kernel, second-order Pauli expansion, Gram matrix positive semi-definiteness, and adjoint circuit evaluation.
 - [ZZ Feature Map Architecture](docs/ZZ_FEATURE_MAP.md) — Reusable ZZ entangling quantum feature map, configurable repetitions, linear and circular entanglement, Havlíček/product phase formulas, and publication-quality circuit visualization.
+- [Quantum Kernel Matrices](docs/QUANTUM_KERNEL_MATRICES.md) — Gram matrix generation, O(N) statevector evaluations, symmetry and diagonal checks, and progress callbacks.
+- [Quantum Kernel SVM](docs/QUANTUM_KERNEL_SVM.md) — Precomputed quantum fidelity kernel integration with scikit-learn SVC, binary and multiclass classification, and separate timings.
+- [Quantum Kernel Resource Management](docs/QUANTUM_KERNEL_RESOURCE_MANAGEMENT.md) — Quantum Gram matrix caching, deterministic SHA-256 fingerprinting, stratified subsampling, sample caps, and memory guardrails.
+- [Quantum Kernel SVM Evaluation](docs/QUANTUM_KERNEL_SVM_EVALUATION.md) — Day 34 structured evaluation on Breast Cancer and Wine, qubit/repetition matrix, matched classical baselines, kernel diagnostics, and scalability analysis.
+- [Fair Classical-Quantum Comparison](docs/FAIR_CLASSICAL_QUANTUM_COMPARISON.md) — Day 35 integrated benchmark comparison across Mode A (Matched Reduced Features), Mode B (Quantum-Limited Features), and Mode C (Best Practical Configuration).
 - [JSON Schemas](docs/schemas/) — Formal Draft 2020-12 validation schemas for configuration, results, and execution state.
 - [MVP Scope](docs/MVP_SCOPE.md) — Formal specifications for datasets, models, trainability analysis, fair comparison modes, and documented research limitations.
 - [Development Backlog](docs/DEVELOPMENT_BACKLOG.md) — Actionable 12-epic development task backlog prioritized across the 8-week schedule.

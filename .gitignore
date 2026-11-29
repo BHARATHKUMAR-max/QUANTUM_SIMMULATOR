@@ -42,6 +42,7 @@ reports/*.csv
 reports/*.json
 reports/*.png
 reports/*.html
+reports/quantum_kernel/cache/
 *.log
 logs/
 

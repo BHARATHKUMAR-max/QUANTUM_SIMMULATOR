@@ -1,0 +1,143 @@
+{
+  "day": 33,
+  "title": "Quantum Kernel Caps, Caching and Runtime Guardrails",
+  "default_cap": 200,
+  "demonstrations": {
+    "memory_estimates": [
+      {
+        "n_train": 50,
+        "n_test": 10,
+        "bytes_per_element": 8,
+        "train_matrix_bytes": 20000,
+        "test_matrix_bytes": 4000,
+        "total_matrix_bytes": 24000,
+        "train_matrix_mb": 0.019073,
+        "test_matrix_mb": 0.003815,
+        "total_matrix_mb": 0.022888,
+        "expected_shapes": {
+          "K_train_train": [
+            50,
+            50
+          ],
+          "K_test_train": [
+            10,
+            50
+          ]
+        }
+      },
+      {
+        "n_train": 200,
+        "n_test": 40,
+        "bytes_per_element": 8,
+        "train_matrix_bytes": 320000,
+        "test_matrix_bytes": 64000,
+        "total_matrix_bytes": 384000,
+        "train_matrix_mb": 0.305176,
+        "test_matrix_mb": 0.061035,
+        "total_matrix_mb": 0.366211,
+        "expected_shapes": {
+          "K_train_train": [
+            200,
+            200
+          ],
+          "K_test_train": [
+            40,
+            200
+          ]
+        }
+      },
+      {
+        "n_train": 500,
+        "n_test": 100,
+        "bytes_per_element": 8,
+        "train_matrix_bytes": 2000000,
+        "test_matrix_bytes": 400000,
+        "total_matrix_bytes": 2400000,
+        "train_matrix_mb": 1.907349,
+        "test_matrix_mb": 0.38147,
+        "total_matrix_mb": 2.288818,
+        "expected_shapes": {
+          "K_train_train": [
+            500,
+            500
+          ],
+          "K_test_train": [
+            100,
+            500
+          ]
+        }
+      },
+      {
+        "n_train": 2000,
+        "n_test": 500,
+        "bytes_per_element": 8,
+        "train_matrix_bytes": 32000000,
+        "test_matrix_bytes": 8000000,
+        "total_matrix_bytes": 40000000,
+        "train_matrix_mb": 30.517578,
+        "test_matrix_mb": 7.629395,
+        "total_matrix_mb": 38.146973,
+        "expected_shapes": {
+          "K_train_train": [
+            2000,
+            2000
+          ],
+          "K_test_train": [
+            500,
+            2000
+          ]
+        }
+      }
+    ],
+    "cap_enforcement": {
+      "overflow_samples": 250,
+      "cap": 200,
+      "exception_caught": true,
+      "error_message": "Training dataset contains 250 samples, exceeding the configured cap of 200. To permit automated, deterministic subsampling, configure KernelResourceConfig(overflow_strategy='stratified_subsample', ...), or increase train_sample_cap explicitly."
+    },
+    "subsampling": {
+      "original_samples": 210,
+      "subsampled_samples": 60,
+      "original_positive_ratio": 0.3333333333333333,
+      "subsampled_positive_ratio": 0.3333333333333333,
+      "class_proportions_preserved": true
+    },
+    "caching_workflow": {
+      "run1_initial": {
+        "cache_hit": false,
+        "wall_time_s": 0.02813859999878332,
+        "construction_time_s": 0.02661429999716347,
+        "fingerprint": "f13eaec95346cddf9cd0481c261ad631a853ff9b235fda2189ca5d5528f6f649"
+      },
+      "run2_cached": {
+        "cache_hit": true,
+        "wall_time_s": 0.015982500000973232,
+        "cache_load_time_s": 0.015742,
+        "speedup_factor": 1.76058814309838,
+        "fingerprint": "f13eaec95346cddf9cd0481c261ad631a853ff9b235fda2189ca5d5528f6f649"
+      },
+      "run3_invalidation": {
+        "cache_hit": false,
+        "wall_time_s": 0.05273979999765288,
+        "construction_time_s": 0.050038499997754116,
+        "fingerprint": "ec49d7a531a2c21c3735959df3b98f0b8d648df6740ef0fd4870b5959c47932e"
+      }
+    },
+    "qsvm_integration": {
+      "original_train_samples": 15,
+      "actual_train_samples": 12,
+      "subsampling_applied": true,
+      "y_pred": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "svm_fit_time_seconds": 0.002093600000080187,
+      "predict_time_seconds": 0.0002888999952119775,
+      "total_time_seconds": 0.07015470000624191
+    }
+  }
+}

@@ -1,0 +1,302 @@
+{
+  "2": {
+    "n_qubits": 2,
+    "aggregate_statistics": {
+      "requested_initializations": 30,
+      "successful_initializations": 30,
+      "failed_initializations": 0,
+      "numerically_invalid_initializations": 0,
+      "success_rate": 1.0,
+      "failure_rate": 0.0,
+      "norm_distribution": {
+        "mean_l2_norm": 0.43645616219793065,
+        "std_l2_norm": 0.10867294974372453,
+        "median_l2_norm": 0.4398207393817025,
+        "min_l2_norm": 0.17991481885463162,
+        "max_l2_norm": 0.662800457776333,
+        "iqr_l2_norm": 0.1078738241039996
+      },
+      "magnitude_distribution": {
+        "mean_of_mean_abs": 0.07933782992455066,
+        "std_of_mean_abs": 0.018334014292709123,
+        "median_mean_abs": 0.0797366949880811,
+        "variance_of_mean_abs": 0.00033613608008526243
+      },
+      "variance_distribution": {
+        "mean_gradient_variance": 0.015603032924353989,
+        "median_gradient_variance": 0.014159958364532967,
+        "std_gradient_variance": 0.007324084823373326
+      },
+      "near_zero_behaviour": {
+        "mean_near_zero_fraction": 0.33888888888888896,
+        "median_near_zero_fraction": 0.3333333333333333,
+        "near_zero_initialization_fraction": 0.0,
+        "near_zero_threshold": 0.001
+      }
+    },
+    "per_layer_aggregates": [
+      {
+        "layer_index": 0,
+        "n_parameters": 6,
+        "n_observations": 30,
+        "mean_l2_norm": 0.37298742587113753,
+        "std_l2_norm": 0.11545968320252786,
+        "median_l2_norm": 0.36891854132880497,
+        "mean_mean_abs": 0.11870775193377227,
+        "mean_variance": 0.020807358726215166,
+        "mean_near_zero_fraction": 0.01111111111111111
+      },
+      {
+        "layer_index": 1,
+        "n_parameters": 6,
+        "n_observations": 30,
+        "mean_l2_norm": 0.20330906326278164,
+        "std_l2_norm": 0.0941533724918026,
+        "median_l2_norm": 0.19332017981241842,
+        "mean_mean_abs": 0.039967907915329094,
+        "mean_variance": 0.006875411814142028,
+        "mean_near_zero_fraction": 0.6666666666666669
+      }
+    ]
+  },
+  "4": {
+    "n_qubits": 4,
+    "aggregate_statistics": {
+      "requested_initializations": 30,
+      "successful_initializations": 30,
+      "failed_initializations": 0,
+      "numerically_invalid_initializations": 0,
+      "success_rate": 1.0,
+      "failure_rate": 0.0,
+      "norm_distribution": {
+        "mean_l2_norm": 0.43994121150454224,
+        "std_l2_norm": 0.1276276514534088,
+        "median_l2_norm": 0.4394747313488401,
+        "min_l2_norm": 0.21514673367527412,
+        "max_l2_norm": 0.7013847162424898,
+        "iqr_l2_norm": 0.14870127047210158
+      },
+      "magnitude_distribution": {
+        "mean_of_mean_abs": 0.03868780517546286,
+        "std_of_mean_abs": 0.011514269552470478,
+        "median_mean_abs": 0.039020078950686585,
+        "variance_of_mean_abs": 0.0001325784033269487
+      },
+      "variance_distribution": {
+        "mean_gradient_variance": 0.008318214579479727,
+        "median_gradient_variance": 0.0074801483253470365,
+        "std_gradient_variance": 0.004694782814179207
+      },
+      "near_zero_behaviour": {
+        "mean_near_zero_fraction": 0.6736111111111113,
+        "median_near_zero_fraction": 0.6666666666666666,
+        "near_zero_initialization_fraction": 1.0,
+        "near_zero_threshold": 0.001
+      }
+    },
+    "per_layer_aggregates": [
+      {
+        "layer_index": 0,
+        "n_parameters": 12,
+        "n_observations": 30,
+        "mean_l2_norm": 0.3750892196137479,
+        "std_l2_norm": 0.1263317776970982,
+        "median_l2_norm": 0.3731550470131957,
+        "mean_mean_abs": 0.05677015236737501,
+        "mean_variance": 0.011567214201753719,
+        "mean_near_zero_fraction": 0.5111111111111112
+      },
+      {
+        "layer_index": 1,
+        "n_parameters": 12,
+        "n_observations": 30,
+        "mean_l2_norm": 0.20347550066662023,
+        "std_l2_norm": 0.11035458641872269,
+        "median_l2_norm": 0.16371281984858374,
+        "mean_mean_abs": 0.020605457983550676,
+        "mean_variance": 0.004083326231014104,
+        "mean_near_zero_fraction": 0.8361111111111109
+      }
+    ]
+  },
+  "6": {
+    "n_qubits": 6,
+    "aggregate_statistics": {
+      "requested_initializations": 30,
+      "successful_initializations": 30,
+      "failed_initializations": 0,
+      "numerically_invalid_initializations": 0,
+      "success_rate": 1.0,
+      "failure_rate": 0.0,
+      "norm_distribution": {
+        "mean_l2_norm": 0.4368311766414641,
+        "std_l2_norm": 0.1372067487709776,
+        "median_l2_norm": 0.4297311247383736,
+        "min_l2_norm": 0.16412240659552416,
+        "max_l2_norm": 0.7712235642775792,
+        "iqr_l2_norm": 0.1615101327874181
+      },
+      "magnitude_distribution": {
+        "mean_of_mean_abs": 0.02590324615539377,
+        "std_of_mean_abs": 0.007007714090050873,
+        "median_mean_abs": 0.02577974467210691,
+        "variance_of_mean_abs": 4.910805676789754e-05
+      },
+      "variance_distribution": {
+        "mean_gradient_variance": 0.005608896112885357,
+        "median_gradient_variance": 0.005011002105277367,
+        "std_gradient_variance": 0.003495043952973752
+      },
+      "near_zero_behaviour": {
+        "mean_near_zero_fraction": 0.7796296296296298,
+        "median_near_zero_fraction": 0.7777777777777778,
+        "near_zero_initialization_fraction": 1.0,
+        "near_zero_threshold": 0.001
+      }
+    },
+    "per_layer_aggregates": [
+      {
+        "layer_index": 0,
+        "n_parameters": 18,
+        "n_observations": 30,
+        "mean_l2_norm": 0.37084072555358677,
+        "std_l2_norm": 0.13004449340102603,
+        "median_l2_norm": 0.37682043641308105,
+        "mean_mean_abs": 0.037848627251069675,
+        "mean_variance": 0.007962331712466663,
+        "mean_near_zero_fraction": 0.6685185185185188
+      },
+      {
+        "layer_index": 1,
+        "n_parameters": 18,
+        "n_observations": 30,
+        "mean_l2_norm": 0.201096042226241,
+        "std_l2_norm": 0.12335538460504877,
+        "median_l2_norm": 0.15196860178078558,
+        "mean_mean_abs": 0.01395786505971786,
+        "mean_variance": 0.0029141607765350713,
+        "mean_near_zero_fraction": 0.8907407407407407
+      }
+    ]
+  },
+  "8": {
+    "n_qubits": 8,
+    "aggregate_statistics": {
+      "requested_initializations": 30,
+      "successful_initializations": 30,
+      "failed_initializations": 0,
+      "numerically_invalid_initializations": 0,
+      "success_rate": 1.0,
+      "failure_rate": 0.0,
+      "norm_distribution": {
+        "mean_l2_norm": 0.4539107833353331,
+        "std_l2_norm": 0.11919459929433622,
+        "median_l2_norm": 0.4300917220514378,
+        "min_l2_norm": 0.2008089079498632,
+        "max_l2_norm": 0.7440016582458902,
+        "iqr_l2_norm": 0.1399272160766929
+      },
+      "magnitude_distribution": {
+        "mean_of_mean_abs": 0.01981446039972744,
+        "std_of_mean_abs": 0.005233640988617211,
+        "median_mean_abs": 0.01962782228379696,
+        "variance_of_mean_abs": 2.7390997997734136e-05
+      },
+      "variance_distribution": {
+        "mean_gradient_variance": 0.004496722160424886,
+        "median_gradient_variance": 0.003805587302603286,
+        "std_gradient_variance": 0.002412144329987631
+      },
+      "near_zero_behaviour": {
+        "mean_near_zero_fraction": 0.8354166666666665,
+        "median_near_zero_fraction": 0.8333333333333334,
+        "near_zero_initialization_fraction": 1.0,
+        "near_zero_threshold": 0.001
+      }
+    },
+    "per_layer_aggregates": [
+      {
+        "layer_index": 0,
+        "n_parameters": 24,
+        "n_observations": 30,
+        "mean_l2_norm": 0.37686222207581677,
+        "std_l2_norm": 0.11867597361268291,
+        "median_l2_norm": 0.3752770067388825,
+        "mean_mean_abs": 0.028341847181076043,
+        "mean_variance": 0.006138182058885632,
+        "mean_near_zero_fraction": 0.7541666666666667
+      },
+      {
+        "layer_index": 1,
+        "n_parameters": 24,
+        "n_observations": 30,
+        "mean_l2_norm": 0.22268984956460883,
+        "std_l2_norm": 0.12263633917266491,
+        "median_l2_norm": 0.1825450258084585,
+        "mean_mean_abs": 0.011287073618378834,
+        "mean_variance": 0.0025618170919250705,
+        "mean_near_zero_fraction": 0.9166666666666669
+      }
+    ]
+  },
+  "10": {
+    "n_qubits": 10,
+    "aggregate_statistics": {
+      "requested_initializations": 30,
+      "successful_initializations": 30,
+      "failed_initializations": 0,
+      "numerically_invalid_initializations": 0,
+      "success_rate": 1.0,
+      "failure_rate": 0.0,
+      "norm_distribution": {
+        "mean_l2_norm": 0.42521469194154743,
+        "std_l2_norm": 0.12769863576057103,
+        "median_l2_norm": 0.4299984665475101,
+        "min_l2_norm": 0.12305892100488858,
+        "max_l2_norm": 0.7131246432888927,
+        "iqr_l2_norm": 0.13084186121775943
+      },
+      "magnitude_distribution": {
+        "mean_of_mean_abs": 0.01508433692171915,
+        "std_of_mean_abs": 0.004845508961905562,
+        "median_mean_abs": 0.01561746696860656,
+        "variance_of_mean_abs": 2.3478957099907122e-05
+      },
+      "variance_distribution": {
+        "mean_gradient_variance": 0.0032200152506765747,
+        "median_gradient_variance": 0.0030271845975902894,
+        "std_gradient_variance": 0.0017355461586103856
+      },
+      "near_zero_behaviour": {
+        "mean_near_zero_fraction": 0.8683333333333335,
+        "median_near_zero_fraction": 0.8666666666666667,
+        "near_zero_initialization_fraction": 1.0,
+        "near_zero_threshold": 0.001
+      }
+    },
+    "per_layer_aggregates": [
+      {
+        "layer_index": 0,
+        "n_parameters": 30,
+        "n_observations": 30,
+        "mean_l2_norm": 0.3392709081885647,
+        "std_l2_norm": 0.1283406216061271,
+        "median_l2_norm": 0.35909548030810007,
+        "mean_mean_abs": 0.020717060390096093,
+        "mean_variance": 0.004236775029750542,
+        "mean_near_zero_fraction": 0.8033333333333335
+      },
+      {
+        "layer_index": 1,
+        "n_parameters": 30,
+        "n_observations": 30,
+        "mean_l2_norm": 0.22695809320161314,
+        "std_l2_norm": 0.12049001061888565,
+        "median_l2_norm": 0.18529079758663897,
+        "mean_mean_abs": 0.009451613453342202,
+        "mean_variance": 0.002100622021640701,
+        "mean_near_zero_fraction": 0.9333333333333333
+      }
+    ]
+  }
+}

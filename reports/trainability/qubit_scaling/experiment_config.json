@@ -1,0 +1,22 @@
+{
+  "qubit_counts": [
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "depth": 2,
+  "entanglement": "linear",
+  "rotation_gates": "RX+RY+RZ",
+  "n_initializations": 30,
+  "master_seed": 42,
+  "device_name": "default.qubit",
+  "shots": null,
+  "near_zero_threshold": 0.001,
+  "output_dir": "reports\\trainability\\qubit_scaling",
+  "track": "architecture_only",
+  "objective": "cost = (1.0 - expectation_z) / 2.0",
+  "observable": "local Pauli-Z on wire 0",
+  "initialization_distribution": "theta_i ~ Uniform(0, 2*pi)"
+}

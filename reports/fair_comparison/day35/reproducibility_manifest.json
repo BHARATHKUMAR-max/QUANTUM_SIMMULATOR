@@ -1,0 +1,107 @@
+{
+  "manifest_version": "1.0.0",
+  "generated_timestamp_utc": "2026-11-28T17:44:36.094037+00:00",
+  "environment": {
+    "python_version": "3.13.1",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "os_name": "Windows",
+    "dependencies": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.9.1",
+      "pennylane": "0.45.1"
+    }
+  },
+  "datasets": {
+    "breast_cancer": {
+      "source": "sklearn.datasets.load_breast_cancer",
+      "sample_count": 569,
+      "feature_count": 30,
+      "task": "binary_classification",
+      "class_labels": [
+        "malignant",
+        "benign"
+      ],
+      "fingerprint": "cd4acb1ed6f9a6ba"
+    },
+    "wine": {
+      "source": "sklearn.datasets.load_wine",
+      "sample_count": 178,
+      "feature_count": 13,
+      "task": "multiclass_classification",
+      "class_labels": [
+        "class_0",
+        "class_1",
+        "class_2"
+      ],
+      "fingerprint": "e210c84f3452e4ec"
+    }
+  },
+  "benchmark_protocol": {
+    "split_seeds": [
+      42,
+      101,
+      202
+    ],
+    "test_size": 0.25,
+    "split_strategy": "stratified",
+    "matched_feature_counts": [
+      2,
+      4,
+      6
+    ],
+    "feature_selection_method": "mutual_info",
+    "feature_scaling": "StandardScaler (fitted on train only)",
+    "sample_cap": 200,
+    "overflow_strategy": "stratified_subsample"
+  },
+  "quantum_specifications": {
+    "simulator_backend": "default.qubit",
+    "device_provider": "PennyLane",
+    "disclaimer": "PennyLane default.qubit is a classical quantum circuit simulator running on CPU. No physical quantum hardware was used, and no quantum speedup over classical hardware is claimed.",
+    "feature_maps": {
+      "vqc": "angle_encoding (RY rotations)",
+      "quantum_svm": "zz_feature_map (Havl\u00ed\u010dek et al., reps=1, linear entanglement)"
+    }
+  },
+  "audit_results": {
+    "audit_timestamp_utc": "2026-11-28T17:29:42.925393+00:00",
+    "historical_sources": {
+      "day20_classical": {
+        "exists": 1,
+        "path_breast_cancer": "D:\\QUANTUM_PROJECT\\reports\\classical_benchmark\\breast_cancer\\benchmark_results.json",
+        "path_wine": "D:\\QUANTUM_PROJECT\\reports\\classical_benchmark\\wine\\benchmark_results.json",
+        "protocol": "5-seed repeated runs (42, 101, 202, 303, 404), 80/20 train/test split, all features (30 for BC, 13 for Wine)",
+        "compatible_with_day35_mode_a": 0,
+        "reason": "Uses full original feature set (30 and 13 features) and 80/20 test split, whereas Day 35 Mode A requires 2, 4, 6 matched reduced features and 75/25 split."
+      },
+      "day28_vqc": {
+        "exists": 1,
+        "path": "D:\\QUANTUM_PROJECT\\reports\\vqc_dataset_validation\\combined_summary.json",
+        "protocol": "Fixed split_seed=42 (90 train, 30 test samples), 4 features, seeds [42, 101, 202] applied as model weight initialization seeds.",
+        "compatible_with_day35_mode_a": 0,
+        "reason": "Day 28 used a truncated 120-sample validation subset with fixed partition indices (train [0..89], test [90..119]) rather than the full-dataset 75/25 stratified splits used in Day 34."
+      },
+      "day34_qsvm": {
+        "exists": 1,
+        "path": "D:\\QUANTUM_PROJECT\\reports\\quantum_kernel\\day34_evaluation\\combined_summary.json",
+        "protocol": "3-seed protocol (42, 101, 202), 75/25 stratified split, mutual_info feature selection to {2, 4, 6} features, sample cap 200 with stratified subsampling.",
+        "compatible_with_day35_mode_a": 1,
+        "reason": "Conforms exactly to the Day 35 primary benchmark protocol (identical partitions, feature selection, and sample capping)."
+      }
+    },
+    "compatibility_summary": {
+      "day20_classical_reusable_for_mode_a": 0,
+      "day28_vqc_reusable_for_mode_a": 0,
+      "day34_qsvm_reusable_for_mode_a": 1,
+      "rerun_required": [
+        "Classical models (Dummy, Linear SVM, RBF SVM, MLP, Random Forest) on matched 2, 4, 6 features",
+        "VQC on matched 2, 4, 6 features under common 75/25 split protocol",
+        "Mode C practical configurations with training-only model selection"
+      ]
+    },
+    "recommendations": [
+      "Execute fresh matched-input benchmarks for Classical and VQC models under the exact Day 34 partition protocol. Preserve Day 20 and Day 28 records as historical references without forcing them into direct numerical tables."
+    ]
+  }
+}

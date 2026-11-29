@@ -1,0 +1,79 @@
+{
+  "audit_metadata": {
+    "task": "Day 40 Scientific Validation Audit - Matched Parameter Analysis",
+    "date": "2026-11-29",
+    "n_qubits": 6,
+    "master_seed": 42,
+    "description": "Fair comparison of Linear vs Circular entanglement restricted strictly to the subset of parameters that are active in BOTH architectures for each depth."
+  },
+  "matched_comparisons_by_depth": {
+    "1": {
+      "depth": 1,
+      "total_parameters": 18,
+      "linear_active_count": 2,
+      "circular_active_count": 10,
+      "common_active_count": 0,
+      "note": "Zero overlap at Depth 1: Linear activates Wire 0 (RX, RY) while Circular activates Wires 1-5 (RX, RY)."
+    },
+    "2": {
+      "depth": 2,
+      "total_parameters": 36,
+      "linear_active_count": 8,
+      "circular_active_count": 28,
+      "common_active_count": 6,
+      "linear_matched_metrics": {
+        "mean_l2_norm": 0.37084072555358677,
+        "mean_absolute_gradient": 0.11354588175320898,
+        "mean_within_vector_variance": 0.020370753750785793,
+        "mean_variance_across_initializations": 0.02606214502403745
+      },
+      "circular_matched_metrics": {
+        "mean_l2_norm": 0.1119103497026668,
+        "mean_absolute_gradient": 0.03705541122832767,
+        "mean_within_vector_variance": 0.003184178429394009,
+        "mean_variance_across_initializations": 0.00362243148403419
+      },
+      "variance_ratio_linear_to_circular": 7.194655064949039
+    },
+    "3": {
+      "depth": 3,
+      "total_parameters": 54,
+      "linear_active_count": 17,
+      "circular_active_count": 46,
+      "common_active_count": 15,
+      "linear_matched_metrics": {
+        "mean_l2_norm": 0.5157181615703138,
+        "mean_absolute_gradient": 0.09775435677572969,
+        "mean_within_vector_variance": 0.017575686123886856,
+        "mean_variance_across_initializations": 0.019049915540715476
+      },
+      "circular_matched_metrics": {
+        "mean_l2_norm": 0.15515047162602338,
+        "mean_absolute_gradient": 0.031189276207389684,
+        "mean_within_vector_variance": 0.0017376984047609736,
+        "mean_variance_across_initializations": 0.0018488269162933928
+      },
+      "variance_ratio_linear_to_circular": 10.303785266663882
+    },
+    "4": {
+      "depth": 4,
+      "total_parameters": 72,
+      "linear_active_count": 29,
+      "circular_active_count": 64,
+      "common_active_count": 27,
+      "linear_matched_metrics": {
+        "mean_l2_norm": 0.5519454534101516,
+        "mean_absolute_gradient": 0.07757598714924768,
+        "mean_within_vector_variance": 0.01134950747117248,
+        "mean_variance_across_initializations": 0.0115143245202539
+      },
+      "circular_matched_metrics": {
+        "mean_l2_norm": 0.23699098280473782,
+        "mean_absolute_gradient": 0.03565974054923991,
+        "mean_within_vector_variance": 0.002082808968167083,
+        "mean_variance_across_initializations": 0.002211411015692996
+      },
+      "variance_ratio_linear_to_circular": 5.206777228902256
+    }
+  }
+}

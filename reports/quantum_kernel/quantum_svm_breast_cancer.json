@@ -1,0 +1,134 @@
+{
+  "experiment_id": "e82ba8ef-141a-4ac7-95ea-05cd99220bbd",
+  "timestamp": "2026-11-28T15:09:52.659926+00:00",
+  "svm_config": {
+    "C": 1.0,
+    "probability": false,
+    "class_weight": null,
+    "decision_function_shape": "ovr",
+    "random_state": 42,
+    "train_sample_cap": 200
+  },
+  "kernel_config": {
+    "n_qubits": 4,
+    "feature_map": "zz",
+    "entanglement": "linear",
+    "scaling_range": null,
+    "rotation_scaling": 2.0,
+    "device_name": "default.qubit",
+    "seed": null,
+    "reps": 1,
+    "interaction_type": "havlicek"
+  },
+  "metrics": {
+    "accuracy": 0.8,
+    "precision_macro": 0.875,
+    "recall_macro": 0.75,
+    "f1_macro": 0.761905,
+    "f1_weighted": 0.780952,
+    "balanced_accuracy": 0.75,
+    "roc_auc": 0.708333
+  },
+  "metrics_full": {
+    "accuracy": 0.8,
+    "precision": {
+      "macro": 0.875,
+      "weighted": 0.85,
+      "positive": 0.75,
+      "per_class": {
+        "0": 1.0,
+        "1": 0.75
+      }
+    },
+    "recall": {
+      "macro": 0.75,
+      "weighted": 0.8,
+      "positive": 1.0,
+      "per_class": {
+        "0": 0.5,
+        "1": 1.0
+      }
+    },
+    "f1_macro": 0.761905,
+    "f1_weighted": 0.780952,
+    "f1": {
+      "macro": 0.761905,
+      "weighted": 0.780952,
+      "positive": 0.857143,
+      "per_class": {
+        "0": 0.666667,
+        "1": 0.857143
+      }
+    },
+    "balanced_accuracy": 0.75,
+    "roc_auc": {
+      "value": 0.708333,
+      "ovr_macro": 0.708333,
+      "ovr_weighted": 0.708333,
+      "per_class": {
+        "1": 0.708333
+      }
+    },
+    "confusion_matrix": [
+      [
+        2,
+        2
+      ],
+      [
+        0,
+        6
+      ]
+    ],
+    "class_labels": [
+      0,
+      1
+    ],
+    "sample_count": 10,
+    "task_type": "binary",
+    "positive_label": 1,
+    "warnings": [],
+    "metadata": {
+      "zero_division_policy": 0.0,
+      "probabilities_provided": false,
+      "decision_scores_provided": true,
+      "score_type": "decision_scores",
+      "labels_source": "explicit"
+    }
+  },
+  "classes": [
+    0,
+    1
+  ],
+  "n_train": 20,
+  "n_test": 10,
+  "n_qubits": 4,
+  "support_vectors_count": 19,
+  "matrix_source": "precomputed",
+  "timing": {
+    "kernel_train_matrix_seconds": 0.030616,
+    "kernel_test_matrix_seconds": 0.014281,
+    "total_kernel_seconds": 0.044912,
+    "svm_fit_seconds": 0.001708,
+    "predict_seconds": 0.000203,
+    "svm_total_seconds": 0.001912,
+    "total_experiment_seconds": 0.047027,
+    "total_seconds": 0.047027
+  },
+  "simulator_disclaimer": "PennyLane default.qubit is a classical quantum circuit simulator. Results from this project cannot establish practical quantum speedup over classical hardware.",
+  "warnings": [],
+  "metadata": {
+    "kernel_fitted": false,
+    "probability_enabled": false
+  },
+  "dataset": "breast_cancer",
+  "kernel_matrix_shapes": {
+    "K_train_train": [
+      20,
+      20
+    ],
+    "K_test_train": [
+      10,
+      20
+    ]
+  }
+}

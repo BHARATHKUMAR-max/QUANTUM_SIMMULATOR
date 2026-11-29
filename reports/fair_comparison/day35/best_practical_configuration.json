@@ -1,0 +1,968 @@
+[
+  {
+    "dataset_name": "breast_cancer",
+    "dataset_fingerprint": "cd4acb1ed6f9a6ba",
+    "model_family": "classical",
+    "model_name": "svm_rbf",
+    "comparison_mode": "best_practical",
+    "n_features": 30,
+    "selected_feature_names": [
+      "num__mean radius",
+      "num__mean texture",
+      "num__mean perimeter",
+      "num__mean area",
+      "num__mean smoothness",
+      "num__mean compactness",
+      "num__mean concavity",
+      "num__mean concave points",
+      "num__mean symmetry",
+      "num__mean fractal dimension",
+      "num__radius error",
+      "num__texture error",
+      "num__perimeter error",
+      "num__area error",
+      "num__smoothness error",
+      "num__compactness error",
+      "num__concavity error",
+      "num__concave points error",
+      "num__symmetry error",
+      "num__fractal dimension error",
+      "num__worst radius",
+      "num__worst texture",
+      "num__worst perimeter",
+      "num__worst area",
+      "num__worst smoothness",
+      "num__worst compactness",
+      "num__worst concavity",
+      "num__worst concave points",
+      "num__worst symmetry",
+      "num__worst fractal dimension"
+    ],
+    "feature_selection_method": "none",
+    "matched_input_validation": {
+      "matched_input": 0,
+      "note": "Unmatched practical comparison: classical uses full features; quantum uses reduced features."
+    },
+    "n_total_runs": 1,
+    "n_successful_runs": 1,
+    "n_failed_runs": 0,
+    "split_seeds": [
+      42
+    ],
+    "metrics": {
+      "accuracy": {
+        "mean": 0.979,
+        "std": 0.0,
+        "min": 0.979,
+        "max": 0.979
+      },
+      "balanced_accuracy": {
+        "mean": 0.9795,
+        "std": 0.0,
+        "min": 0.9795,
+        "max": 0.9795
+      },
+      "precision_macro": {
+        "mean": 0.9759,
+        "std": 0.0,
+        "min": 0.9759,
+        "max": 0.9759
+      },
+      "precision_weighted": {
+        "mean": 0.9792,
+        "std": 0.0,
+        "min": 0.9792,
+        "max": 0.9792
+      },
+      "recall_macro": {
+        "mean": 0.9795,
+        "std": 0.0,
+        "min": 0.9795,
+        "max": 0.9795
+      },
+      "recall_weighted": {
+        "mean": 0.979,
+        "std": 0.0,
+        "min": 0.979,
+        "max": 0.979
+      },
+      "f1_macro": {
+        "mean": 0.9776,
+        "std": 0.0,
+        "min": 0.9776,
+        "max": 0.9776
+      },
+      "f1_weighted": {
+        "mean": 0.9791,
+        "std": 0.0,
+        "min": 0.9791,
+        "max": 0.9791
+      },
+      "roc_auc": {
+        "mean": 0.9969,
+        "std": 0.0,
+        "min": 0.9969,
+        "max": 0.9969
+      }
+    },
+    "timing": {
+      "training_seconds": {
+        "mean": 0.016373,
+        "std": 0.0
+      },
+      "inference_seconds": {
+        "mean": 0.00216,
+        "std": 0.0
+      },
+      "train_kernel_seconds": {
+        "mean": null,
+        "std": null
+      },
+      "test_kernel_seconds": {
+        "mean": null,
+        "std": null
+      },
+      "svc_fit_seconds": {
+        "mean": null,
+        "std": null
+      },
+      "total_experiment_seconds": {
+        "mean": 0.01975,
+        "std": 0.0
+      }
+    },
+    "resource_info": {},
+    "errors": [],
+    "simulator_disclaimer": "PennyLane default.qubit is a classical quantum circuit simulator running on CPU. Experimental results from this project cannot establish practical quantum speedup over classical hardware."
+  },
+  {
+    "dataset_name": "breast_cancer",
+    "dataset_fingerprint": "cd4acb1ed6f9a6ba",
+    "model_family": "classical",
+    "model_name": "random_forest",
+    "comparison_mode": "best_practical",
+    "n_features": 30,
+    "selected_feature_names": [
+      "num__mean radius",
+      "num__mean texture",
+      "num__mean perimeter",
+      "num__mean area",
+      "num__mean smoothness",
+      "num__mean compactness",
+      "num__mean concavity",
+      "num__mean concave points",
+      "num__mean symmetry",
+      "num__mean fractal dimension",
+      "num__radius error",
+      "num__texture error",
+      "num__perimeter error",
+      "num__area error",
+      "num__smoothness error",
+      "num__compactness error",
+      "num__concavity error",
+      "num__concave points error",
+      "num__symmetry error",
+      "num__fractal dimension error",
+      "num__worst radius",
+      "num__worst texture",
+      "num__worst perimeter",
+      "num__worst area",
+      "num__worst smoothness",
+      "num__worst compactness",
+      "num__worst concavity",
+      "num__worst concave points",
+      "num__worst symmetry",
+      "num__worst fractal dimension"
+    ],
+    "feature_selection_method": "none",
+    "matched_input_validation": {
+      "matched_input": 0,
+      "note": "Unmatched practical comparison: classical uses full features; quantum uses reduced features."
+    },
+    "n_total_runs": 1,
+    "n_successful_runs": 1,
+    "n_failed_runs": 0,
+    "split_seeds": [
+      42
+    ],
+    "metrics": {
+      "accuracy": {
+        "mean": 0.951,
+        "std": 0.0,
+        "min": 0.951,
+        "max": 0.951
+      },
+      "balanced_accuracy": {
+        "mean": 0.9456,
+        "std": 0.0,
+        "min": 0.9456,
+        "max": 0.9456
+      },
+      "precision_macro": {
+        "mean": 0.9492,
+        "std": 0.0,
+        "min": 0.9492,
+        "max": 0.9492
+      },
+      "precision_weighted": {
+        "mean": 0.951,
+        "std": 0.0,
+        "min": 0.951,
+        "max": 0.951
+      },
+      "recall_macro": {
+        "mean": 0.9456,
+        "std": 0.0,
+        "min": 0.9456,
+        "max": 0.9456
+      },
+      "recall_weighted": {
+        "mean": 0.951,
+        "std": 0.0,
+        "min": 0.951,
+        "max": 0.951
+      },
+      "f1_macro": {
+        "mean": 0.9473,
+        "std": 0.0,
+        "min": 0.9473,
+        "max": 0.9473
+      },
+      "f1_weighted": {
+        "mean": 0.951,
+        "std": 0.0,
+        "min": 0.951,
+        "max": 0.951
+      },
+      "roc_auc": {
+        "mean": 0.994,
+        "std": 0.0,
+        "min": 0.994,
+        "max": 0.994
+      }
+    },
+    "timing": {
+      "training_seconds": {
+        "mean": 0.115064,
+        "std": 0.0
+      },
+      "inference_seconds": {
+        "mean": 0.024176,
+        "std": 0.0
+      },
+      "train_kernel_seconds": {
+        "mean": null,
+        "std": null
+      },
+      "test_kernel_seconds": {
+        "mean": null,
+        "std": null
+      },
+      "svc_fit_seconds": {
+        "mean": null,
+        "std": null
+      },
+      "total_experiment_seconds": {
+        "mean": 0.160991,
+        "std": 0.0
+      }
+    },
+    "resource_info": {},
+    "errors": [],
+    "simulator_disclaimer": "PennyLane default.qubit is a classical quantum circuit simulator running on CPU. Experimental results from this project cannot establish practical quantum speedup over classical hardware."
+  },
+  {
+    "dataset_name": "breast_cancer",
+    "dataset_fingerprint": "cd4acb1ed6f9a6ba",
+    "model_family": "quantum",
+    "model_name": "QuantumKernelSVM",
+    "comparison_mode": "best_practical",
+    "n_features": 6,
+    "selected_feature_names": [
+      "num__mean perimeter",
+      "num__mean concave points",
+      "num__worst radius",
+      "num__worst perimeter",
+      "num__worst area",
+      "num__worst concave points"
+    ],
+    "feature_selection_method": "mutual_info",
+    "matched_input_validation": {
+      "matched_input": 0,
+      "note": "Unmatched practical comparison: classical uses full features; quantum uses reduced features."
+    },
+    "n_total_runs": 1,
+    "n_successful_runs": 1,
+    "n_failed_runs": 0,
+    "split_seeds": [
+      42
+    ],
+    "metrics": {
+      "accuracy": {
+        "mean": 0.9371,
+        "std": 0.0,
+        "min": 0.9371,
+        "max": 0.9371
+      },
+      "balanced_accuracy": {
+        "mean": 0.9306,
+        "std": 0.0,
+        "min": 0.9306,
+        "max": 0.9306
+      },
+      "precision_macro": {
+        "mean": 0.9341,
+        "std": 0.0,
+        "min": 0.9341,
+        "max": 0.9341
+      },
+      "precision_weighted": {
+        "mean": 0.9369,
+        "std": 0.0,
+        "min": 0.9369,
+        "max": 0.9369
+      },
+      "recall_macro": {
+        "mean": 0.9306,
+        "std": 0.0,
+        "min": 0.9306,
+        "max": 0.9306
+      },
+      "recall_weighted": {
+        "mean": 0.9371,
+        "std": 0.0,
+        "min": 0.9371,
+        "max": 0.9371
+      },
+      "f1_macro": {
+        "mean": 0.9323,
+        "std": 0.0,
+        "min": 0.9323,
+        "max": 0.9323
+      },
+      "f1_weighted": {
+        "mean": 0.9369,
+        "std": 0.0,
+        "min": 0.9369,
+        "max": 0.9369
+      },
+      "roc_auc": {
+        "mean": 0.9618,
+        "std": 0.0,
+        "min": 0.9618,
+        "max": 0.9618
+      }
+    },
+    "timing": {
+      "training_seconds": {
+        "mean": 0.048606,
+        "std": 0.0
+      },
+      "inference_seconds": {
+        "mean": 0.051248,
+        "std": 0.0
+      },
+      "train_kernel_seconds": {
+        "mean": 0.806274,
+        "std": 0.0
+      },
+      "test_kernel_seconds": {
+        "mean": 0.631121,
+        "std": 0.0
+      },
+      "svc_fit_seconds": {
+        "mean": 0.002827,
+        "std": 0.0
+      },
+      "total_experiment_seconds": {
+        "mean": 0.099883,
+        "std": 0.0
+      }
+    },
+    "resource_info": {
+      "train_samples_actual": 200,
+      "subsampling_applied": 1,
+      "cache_hit": 1
+    },
+    "errors": [],
+    "simulator_disclaimer": "PennyLane default.qubit is a classical quantum circuit simulator running on CPU. Experimental results from this project cannot establish practical quantum speedup over classical hardware."
+  },
+  {
+    "dataset_name": "breast_cancer",
+    "dataset_fingerprint": "cd4acb1ed6f9a6ba",
+    "model_family": "quantum",
+    "model_name": "VQC",
+    "comparison_mode": "best_practical",
+    "n_features": 4,
+    "selected_feature_names": [
+      "num__mean concave points",
+      "num__worst radius",
+      "num__worst perimeter",
+      "num__worst area"
+    ],
+    "feature_selection_method": "mutual_info",
+    "matched_input_validation": {
+      "matched_input": 0,
+      "note": "Unmatched practical comparison: classical uses full features; quantum uses reduced features."
+    },
+    "n_total_runs": 1,
+    "n_successful_runs": 1,
+    "n_failed_runs": 0,
+    "split_seeds": [
+      42
+    ],
+    "metrics": {
+      "accuracy": {
+        "mean": 0.8322,
+        "std": 0.0,
+        "min": 0.8322,
+        "max": 0.8322
+      },
+      "balanced_accuracy": {
+        "mean": 0.7775,
+        "std": 0.0,
+        "min": 0.7775,
+        "max": 0.7775
+      },
+      "precision_macro": {
+        "mean": 0.8812,
+        "std": 0.0,
+        "min": 0.8812,
+        "max": 0.8812
+      },
+      "precision_weighted": {
+        "mean": 0.8588,
+        "std": 0.0,
+        "min": 0.8588,
+        "max": 0.8588
+      },
+      "recall_macro": {
+        "mean": 0.7775,
+        "std": 0.0,
+        "min": 0.7775,
+        "max": 0.7775
+      },
+      "recall_weighted": {
+        "mean": 0.8322,
+        "std": 0.0,
+        "min": 0.8322,
+        "max": 0.8322
+      },
+      "f1_macro": {
+        "mean": 0.7977,
+        "std": 0.0,
+        "min": 0.7977,
+        "max": 0.7977
+      },
+      "f1_weighted": {
+        "mean": 0.8193,
+        "std": 0.0,
+        "min": 0.8193,
+        "max": 0.8193
+      },
+      "roc_auc": {
+        "mean": 0.9251,
+        "std": 0.0,
+        "min": 0.9251,
+        "max": 0.9251
+      }
+    },
+    "timing": {
+      "training_seconds": {
+        "mean": 36.987458,
+        "std": 0.0
+      },
+      "inference_seconds": {
+        "mean": 0.378518,
+        "std": 0.0
+      },
+      "train_kernel_seconds": {
+        "mean": null,
+        "std": null
+      },
+      "test_kernel_seconds": {
+        "mean": null,
+        "std": null
+      },
+      "svc_fit_seconds": {
+        "mean": null,
+        "std": null
+      },
+      "total_experiment_seconds": {
+        "mean": 37.685091,
+        "std": 0.0
+      }
+    },
+    "resource_info": {
+      "epochs_completed": 5,
+      "trainable_parameters": 12
+    },
+    "errors": [],
+    "simulator_disclaimer": "PennyLane default.qubit is a classical quantum circuit simulator running on CPU. Experimental results from this project cannot establish practical quantum speedup over classical hardware."
+  },
+  {
+    "dataset_name": "wine",
+    "dataset_fingerprint": "e210c84f3452e4ec",
+    "model_family": "classical",
+    "model_name": "svm_rbf",
+    "comparison_mode": "best_practical",
+    "n_features": 13,
+    "selected_feature_names": [
+      "num__alcohol",
+      "num__malic_acid",
+      "num__ash",
+      "num__alcalinity_of_ash",
+      "num__magnesium",
+      "num__total_phenols",
+      "num__flavanoids",
+      "num__nonflavanoid_phenols",
+      "num__proanthocyanins",
+      "num__color_intensity",
+      "num__hue",
+      "num__od280/od315_of_diluted_wines",
+      "num__proline"
+    ],
+    "feature_selection_method": "none",
+    "matched_input_validation": {
+      "matched_input": 0,
+      "note": "Unmatched practical comparison: classical uses full features; quantum uses reduced features."
+    },
+    "n_total_runs": 1,
+    "n_successful_runs": 1,
+    "n_failed_runs": 0,
+    "split_seeds": [
+      42
+    ],
+    "metrics": {
+      "accuracy": {
+        "mean": 0.9778,
+        "std": 0.0,
+        "min": 0.9778,
+        "max": 0.9778
+      },
+      "balanced_accuracy": {
+        "mean": 0.9722,
+        "std": 0.0,
+        "min": 0.9722,
+        "max": 0.9722
+      },
+      "precision_macro": {
+        "mean": 0.9825,
+        "std": 0.0,
+        "min": 0.9825,
+        "max": 0.9825
+      },
+      "precision_weighted": {
+        "mean": 0.9789,
+        "std": 0.0,
+        "min": 0.9789,
+        "max": 0.9789
+      },
+      "recall_macro": {
+        "mean": 0.9722,
+        "std": 0.0,
+        "min": 0.9722,
+        "max": 0.9722
+      },
+      "recall_weighted": {
+        "mean": 0.9778,
+        "std": 0.0,
+        "min": 0.9778,
+        "max": 0.9778
+      },
+      "f1_macro": {
+        "mean": 0.9765,
+        "std": 0.0,
+        "min": 0.9765,
+        "max": 0.9765
+      },
+      "f1_weighted": {
+        "mean": 0.9776,
+        "std": 0.0,
+        "min": 0.9776,
+        "max": 0.9776
+      },
+      "roc_auc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "timing": {
+      "training_seconds": {
+        "mean": 0.002995,
+        "std": 0.0
+      },
+      "inference_seconds": {
+        "mean": 0.000577,
+        "std": 0.0
+      },
+      "train_kernel_seconds": {
+        "mean": null,
+        "std": null
+      },
+      "test_kernel_seconds": {
+        "mean": null,
+        "std": null
+      },
+      "svc_fit_seconds": {
+        "mean": null,
+        "std": null
+      },
+      "total_experiment_seconds": {
+        "mean": 0.003913,
+        "std": 0.0
+      }
+    },
+    "resource_info": {},
+    "errors": [],
+    "simulator_disclaimer": "PennyLane default.qubit is a classical quantum circuit simulator running on CPU. Experimental results from this project cannot establish practical quantum speedup over classical hardware."
+  },
+  {
+    "dataset_name": "wine",
+    "dataset_fingerprint": "e210c84f3452e4ec",
+    "model_family": "classical",
+    "model_name": "random_forest",
+    "comparison_mode": "best_practical",
+    "n_features": 13,
+    "selected_feature_names": [
+      "num__alcohol",
+      "num__malic_acid",
+      "num__ash",
+      "num__alcalinity_of_ash",
+      "num__magnesium",
+      "num__total_phenols",
+      "num__flavanoids",
+      "num__nonflavanoid_phenols",
+      "num__proanthocyanins",
+      "num__color_intensity",
+      "num__hue",
+      "num__od280/od315_of_diluted_wines",
+      "num__proline"
+    ],
+    "feature_selection_method": "none",
+    "matched_input_validation": {
+      "matched_input": 0,
+      "note": "Unmatched practical comparison: classical uses full features; quantum uses reduced features."
+    },
+    "n_total_runs": 1,
+    "n_successful_runs": 1,
+    "n_failed_runs": 0,
+    "split_seeds": [
+      42
+    ],
+    "metrics": {
+      "accuracy": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "balanced_accuracy": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "precision_macro": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "precision_weighted": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall_macro": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall_weighted": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "f1_macro": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "f1_weighted": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "roc_auc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "timing": {
+      "training_seconds": {
+        "mean": 0.110303,
+        "std": 0.0
+      },
+      "inference_seconds": {
+        "mean": 0.020465,
+        "std": 0.0
+      },
+      "train_kernel_seconds": {
+        "mean": null,
+        "std": null
+      },
+      "test_kernel_seconds": {
+        "mean": null,
+        "std": null
+      },
+      "svc_fit_seconds": {
+        "mean": null,
+        "std": null
+      },
+      "total_experiment_seconds": {
+        "mean": 0.153496,
+        "std": 0.0
+      }
+    },
+    "resource_info": {},
+    "errors": [],
+    "simulator_disclaimer": "PennyLane default.qubit is a classical quantum circuit simulator running on CPU. Experimental results from this project cannot establish practical quantum speedup over classical hardware."
+  },
+  {
+    "dataset_name": "wine",
+    "dataset_fingerprint": "e210c84f3452e4ec",
+    "model_family": "quantum",
+    "model_name": "QuantumKernelSVM",
+    "comparison_mode": "best_practical",
+    "n_features": 4,
+    "selected_feature_names": [
+      "num__flavanoids",
+      "num__color_intensity",
+      "num__od280/od315_of_diluted_wines",
+      "num__proline"
+    ],
+    "feature_selection_method": "mutual_info",
+    "matched_input_validation": {
+      "matched_input": 0,
+      "note": "Unmatched practical comparison: classical uses full features; quantum uses reduced features."
+    },
+    "n_total_runs": 1,
+    "n_successful_runs": 1,
+    "n_failed_runs": 0,
+    "split_seeds": [
+      42
+    ],
+    "metrics": {
+      "accuracy": {
+        "mean": 0.9333,
+        "std": 0.0,
+        "min": 0.9333,
+        "max": 0.9333
+      },
+      "balanced_accuracy": {
+        "mean": 0.9222,
+        "std": 0.0,
+        "min": 0.9222,
+        "max": 0.9222
+      },
+      "precision_macro": {
+        "mean": 0.9364,
+        "std": 0.0,
+        "min": 0.9364,
+        "max": 0.9364
+      },
+      "precision_weighted": {
+        "mean": 0.9358,
+        "std": 0.0,
+        "min": 0.9358,
+        "max": 0.9358
+      },
+      "recall_macro": {
+        "mean": 0.9222,
+        "std": 0.0,
+        "min": 0.9222,
+        "max": 0.9222
+      },
+      "recall_weighted": {
+        "mean": 0.9333,
+        "std": 0.0,
+        "min": 0.9333,
+        "max": 0.9333
+      },
+      "f1_macro": {
+        "mean": 0.9275,
+        "std": 0.0,
+        "min": 0.9275,
+        "max": 0.9275
+      },
+      "f1_weighted": {
+        "mean": 0.9327,
+        "std": 0.0,
+        "min": 0.9327,
+        "max": 0.9327
+      },
+      "roc_auc": {
+        "mean": null,
+        "std": null,
+        "min": null,
+        "max": null
+      }
+    },
+    "timing": {
+      "training_seconds": {
+        "mean": 0.040539,
+        "std": 0.0
+      },
+      "inference_seconds": {
+        "mean": 0.05695,
+        "std": 0.0
+      },
+      "train_kernel_seconds": {
+        "mean": 0.707121,
+        "std": 0.0
+      },
+      "test_kernel_seconds": {
+        "mean": 0.189444,
+        "std": 0.0
+      },
+      "svc_fit_seconds": {
+        "mean": 0.002506,
+        "std": 0.0
+      },
+      "total_experiment_seconds": {
+        "mean": 0.097541,
+        "std": 0.0
+      }
+    },
+    "resource_info": {
+      "train_samples_actual": 133,
+      "subsampling_applied": 0,
+      "cache_hit": 1
+    },
+    "errors": [],
+    "simulator_disclaimer": "PennyLane default.qubit is a classical quantum circuit simulator running on CPU. Experimental results from this project cannot establish practical quantum speedup over classical hardware."
+  },
+  {
+    "dataset_name": "wine",
+    "dataset_fingerprint": "e210c84f3452e4ec",
+    "model_family": "quantum",
+    "model_name": "VQC",
+    "comparison_mode": "best_practical",
+    "n_features": 4,
+    "selected_feature_names": [
+      "num__flavanoids",
+      "num__color_intensity",
+      "num__od280/od315_of_diluted_wines",
+      "num__proline"
+    ],
+    "feature_selection_method": "mutual_info",
+    "matched_input_validation": {
+      "matched_input": 0,
+      "note": "Unmatched practical comparison: classical uses full features; quantum uses reduced features."
+    },
+    "n_total_runs": 1,
+    "n_successful_runs": 1,
+    "n_failed_runs": 0,
+    "split_seeds": [
+      42
+    ],
+    "metrics": {
+      "accuracy": {
+        "mean": 0.8,
+        "std": 0.0,
+        "min": 0.8,
+        "max": 0.8
+      },
+      "balanced_accuracy": {
+        "mean": 0.8185,
+        "std": 0.0,
+        "min": 0.8185,
+        "max": 0.8185
+      },
+      "precision_macro": {
+        "mean": 0.8036,
+        "std": 0.0,
+        "min": 0.8036,
+        "max": 0.8036
+      },
+      "precision_weighted": {
+        "mean": 0.8013,
+        "std": 0.0,
+        "min": 0.8013,
+        "max": 0.8013
+      },
+      "recall_macro": {
+        "mean": 0.8185,
+        "std": 0.0,
+        "min": 0.8185,
+        "max": 0.8185
+      },
+      "recall_weighted": {
+        "mean": 0.8,
+        "std": 0.0,
+        "min": 0.8,
+        "max": 0.8
+      },
+      "f1_macro": {
+        "mean": 0.8058,
+        "std": 0.0,
+        "min": 0.8058,
+        "max": 0.8058
+      },
+      "f1_weighted": {
+        "mean": 0.7961,
+        "std": 0.0,
+        "min": 0.7961,
+        "max": 0.7961
+      },
+      "roc_auc": {
+        "mean": 0.86,
+        "std": 0.0,
+        "min": 0.86,
+        "max": 0.86
+      }
+    },
+    "timing": {
+      "training_seconds": {
+        "mean": 10.862028,
+        "std": 0.0
+      },
+      "inference_seconds": {
+        "mean": 0.095722,
+        "std": 0.0
+      },
+      "train_kernel_seconds": {
+        "mean": null,
+        "std": null
+      },
+      "test_kernel_seconds": {
+        "mean": null,
+        "std": null
+      },
+      "svc_fit_seconds": {
+        "mean": null,
+        "std": null
+      },
+      "total_experiment_seconds": {
+        "mean": 11.067408,
+        "std": 0.0
+      }
+    },
+    "resource_info": {
+      "epochs_completed": 5,
+      "trainable_parameters": 24
+    },
+    "errors": [],
+    "simulator_disclaimer": "PennyLane default.qubit is a classical quantum circuit simulator running on CPU. Experimental results from this project cannot establish practical quantum speedup over classical hardware."
+  }
+]

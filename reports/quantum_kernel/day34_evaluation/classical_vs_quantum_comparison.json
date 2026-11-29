@@ -1,0 +1,134 @@
+[
+  {
+    "dataset": "breast_cancer",
+    "n_qubits": 2,
+    "repetitions": 1,
+    "quantum_mean_accuracy": 0.8228,
+    "quantum_std_accuracy": 0.077,
+    "classical_mean_accuracy": 0.9207,
+    "classical_std_accuracy": 0.004,
+    "n_quantum_runs": 3,
+    "n_classical_runs": 3
+  },
+  {
+    "dataset": "breast_cancer",
+    "n_qubits": 2,
+    "repetitions": 2,
+    "quantum_mean_accuracy": 0.8205,
+    "quantum_std_accuracy": 0.0855,
+    "classical_mean_accuracy": 0.9207,
+    "classical_std_accuracy": 0.004,
+    "n_quantum_runs": 3,
+    "n_classical_runs": 3
+  },
+  {
+    "dataset": "breast_cancer",
+    "n_qubits": 4,
+    "repetitions": 1,
+    "quantum_mean_accuracy": 0.9091,
+    "quantum_std_accuracy": 0.037,
+    "classical_mean_accuracy": 0.9417,
+    "classical_std_accuracy": 0.004,
+    "n_quantum_runs": 3,
+    "n_classical_runs": 3
+  },
+  {
+    "dataset": "breast_cancer",
+    "n_qubits": 4,
+    "repetitions": 2,
+    "quantum_mean_accuracy": 0.8765,
+    "quantum_std_accuracy": 0.0385,
+    "classical_mean_accuracy": 0.9417,
+    "classical_std_accuracy": 0.004,
+    "n_quantum_runs": 3,
+    "n_classical_runs": 3
+  },
+  {
+    "dataset": "breast_cancer",
+    "n_qubits": 6,
+    "repetitions": 1,
+    "quantum_mean_accuracy": 0.9301,
+    "quantum_std_accuracy": 0.0121,
+    "classical_mean_accuracy": 0.9464,
+    "classical_std_accuracy": 0.0107,
+    "n_quantum_runs": 3,
+    "n_classical_runs": 3
+  },
+  {
+    "dataset": "breast_cancer",
+    "n_qubits": 6,
+    "repetitions": 2,
+    "quantum_mean_accuracy": 0.8951,
+    "quantum_std_accuracy": 0.021,
+    "classical_mean_accuracy": 0.9464,
+    "classical_std_accuracy": 0.0107,
+    "n_quantum_runs": 3,
+    "n_classical_runs": 3
+  },
+  {
+    "dataset": "wine",
+    "n_qubits": 2,
+    "repetitions": 1,
+    "quantum_mean_accuracy": 0.7481,
+    "quantum_std_accuracy": 0.0898,
+    "classical_mean_accuracy": 0.8815,
+    "classical_std_accuracy": 0.0257,
+    "n_quantum_runs": 3,
+    "n_classical_runs": 3
+  },
+  {
+    "dataset": "wine",
+    "n_qubits": 2,
+    "repetitions": 2,
+    "quantum_mean_accuracy": 0.7333,
+    "quantum_std_accuracy": 0.1018,
+    "classical_mean_accuracy": 0.8815,
+    "classical_std_accuracy": 0.0257,
+    "n_quantum_runs": 3,
+    "n_classical_runs": 3
+  },
+  {
+    "dataset": "wine",
+    "n_qubits": 4,
+    "repetitions": 1,
+    "quantum_mean_accuracy": 0.8444,
+    "quantum_std_accuracy": 0.077,
+    "classical_mean_accuracy": 1.0,
+    "classical_std_accuracy": 0.0,
+    "n_quantum_runs": 3,
+    "n_classical_runs": 3
+  },
+  {
+    "dataset": "wine",
+    "n_qubits": 4,
+    "repetitions": 2,
+    "quantum_mean_accuracy": 0.6963,
+    "quantum_std_accuracy": 0.0339,
+    "classical_mean_accuracy": 1.0,
+    "classical_std_accuracy": 0.0,
+    "n_quantum_runs": 3,
+    "n_classical_runs": 3
+  },
+  {
+    "dataset": "wine",
+    "n_qubits": 6,
+    "repetitions": 1,
+    "quantum_mean_accuracy": 0.7185,
+    "quantum_std_accuracy": 0.0128,
+    "classical_mean_accuracy": 0.9926,
+    "classical_std_accuracy": 0.0128,
+    "n_quantum_runs": 3,
+    "n_classical_runs": 3
+  },
+  {
+    "dataset": "wine",
+    "n_qubits": 6,
+    "repetitions": 2,
+    "quantum_mean_accuracy": 0.637,
+    "quantum_std_accuracy": 0.1002,
+    "classical_mean_accuracy": 0.9926,
+    "classical_std_accuracy": 0.0128,
+    "n_quantum_runs": 3,
+    "n_classical_runs": 3
+  }
+]

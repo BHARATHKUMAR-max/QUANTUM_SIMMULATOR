@@ -1,0 +1,210 @@
+{
+  "linear_depth_1": {
+    "config_id": "linear_depth_1",
+    "entanglement": "linear",
+    "depth": 1,
+    "n_qubits": 6,
+    "total_parameters": 18,
+    "causally_active_parameters": 2,
+    "structural_zero_parameters": 16,
+    "structural_zero_fraction": 0.8888888888888888,
+    "numerically_verified_structural_zeros": 16,
+    "active_parameter_fraction": 0.1111111111111111,
+    "full_gradient_metrics": {
+      "mean_l2_norm": 0.3577395565700883,
+      "mean_absolute_gradient": 0.022846950700620594,
+      "mean_within_vector_variance": 0.007247947036686392,
+      "mean_variance_across_initializations": 0.007768097491403416,
+      "mean_near_zero_fraction": 0.888888888888889
+    },
+    "causally_active_metrics": {
+      "mean_l2_norm": 0.3577395565700883,
+      "mean_absolute_gradient": 0.20562255630558518,
+      "mean_within_vector_variance": 0.03606592629599718,
+      "mean_variance_across_initializations": 0.06991287742263075,
+      "mean_near_zero_fraction": 0.0
+    }
+  },
+  "linear_depth_2": {
+    "config_id": "linear_depth_2",
+    "entanglement": "linear",
+    "depth": 2,
+    "n_qubits": 6,
+    "total_parameters": 36,
+    "causally_active_parameters": 8,
+    "structural_zero_parameters": 28,
+    "structural_zero_fraction": 0.7777777777777778,
+    "numerically_verified_structural_zeros": 28,
+    "active_parameter_fraction": 0.2222222222222222,
+    "full_gradient_metrics": {
+      "mean_l2_norm": 0.4368311766414641,
+      "mean_absolute_gradient": 0.02590324615539377,
+      "mean_within_vector_variance": 0.005608896112885357,
+      "mean_variance_across_initializations": 0.005634502178846252,
+      "mean_near_zero_fraction": 0.7796296296296298
+    },
+    "causally_active_metrics": {
+      "mean_l2_norm": 0.4368311766414641,
+      "mean_absolute_gradient": 0.11656460769927189,
+      "mean_within_vector_variance": 0.022134051278765523,
+      "mean_variance_across_initializations": 0.02535525980480813,
+      "mean_near_zero_fraction": 0.008333333333333333
+    }
+  },
+  "linear_depth_3": {
+    "config_id": "linear_depth_3",
+    "entanglement": "linear",
+    "depth": 3,
+    "n_qubits": 6,
+    "total_parameters": 54,
+    "causally_active_parameters": 17,
+    "structural_zero_parameters": 37,
+    "structural_zero_fraction": 0.6851851851851852,
+    "numerically_verified_structural_zeros": 37,
+    "active_parameter_fraction": 0.3148148148148148,
+    "full_gradient_metrics": {
+      "mean_l2_norm": 0.5677661451070726,
+      "mean_absolute_gradient": 0.03211817064547064,
+      "mean_within_vector_variance": 0.006176265960113956,
+      "mean_variance_across_initializations": 0.006370648703440198,
+      "mean_near_zero_fraction": 0.6919753086419754
+    },
+    "causally_active_metrics": {
+      "mean_l2_norm": 0.5677661451070726,
+      "mean_absolute_gradient": 0.10202242440325962,
+      "mean_within_vector_variance": 0.018727358466012072,
+      "mean_variance_across_initializations": 0.020236178234457104,
+      "mean_near_zero_fraction": 0.021568627450980392
+    }
+  },
+  "linear_depth_4": {
+    "config_id": "linear_depth_4",
+    "entanglement": "linear",
+    "depth": 4,
+    "n_qubits": 6,
+    "total_parameters": 72,
+    "causally_active_parameters": 29,
+    "structural_zero_parameters": 43,
+    "structural_zero_fraction": 0.5972222222222222,
+    "numerically_verified_structural_zeros": 43,
+    "active_parameter_fraction": 0.4027777777777778,
+    "full_gradient_metrics": {
+      "mean_l2_norm": 0.577949558675127,
+      "mean_absolute_gradient": 0.03175606754550114,
+      "mean_within_vector_variance": 0.004769069496824995,
+      "mean_variance_across_initializations": 0.004736524407717252,
+      "mean_near_zero_fraction": 0.6087962962962963
+    },
+    "causally_active_metrics": {
+      "mean_l2_norm": 0.577949558675127,
+      "mean_absolute_gradient": 0.07884265045779593,
+      "mean_within_vector_variance": 0.011603020228157127,
+      "mean_variance_across_initializations": 0.011759646805366973,
+      "mean_near_zero_fraction": 0.028735632183908042
+    }
+  },
+  "circular_depth_1": {
+    "config_id": "circular_depth_1",
+    "entanglement": "circular",
+    "depth": 1,
+    "n_qubits": 6,
+    "total_parameters": 18,
+    "causally_active_parameters": 10,
+    "structural_zero_parameters": 8,
+    "structural_zero_fraction": 0.4444444444444444,
+    "numerically_verified_structural_zeros": 8,
+    "active_parameter_fraction": 0.5555555555555556,
+    "full_gradient_metrics": {
+      "mean_l2_norm": 0.02533460460634675,
+      "mean_absolute_gradient": 0.0030951929805400277,
+      "mean_within_vector_variance": 0.00011094815325651251,
+      "mean_variance_across_initializations": 0.00012183207882459499,
+      "mean_near_zero_fraction": 0.714814814814815
+    },
+    "causally_active_metrics": {
+      "mean_l2_norm": 0.02533460460634675,
+      "mean_absolute_gradient": 0.005571347364972043,
+      "mean_within_vector_variance": 0.00018601649466945734,
+      "mean_variance_across_initializations": 0.000219297741884271,
+      "mean_near_zero_fraction": 0.48666666666666664
+    }
+  },
+  "circular_depth_2": {
+    "config_id": "circular_depth_2",
+    "entanglement": "circular",
+    "depth": 2,
+    "n_qubits": 6,
+    "total_parameters": 36,
+    "causally_active_parameters": 28,
+    "structural_zero_parameters": 8,
+    "structural_zero_fraction": 0.2222222222222222,
+    "numerically_verified_structural_zeros": 8,
+    "active_parameter_fraction": 0.7777777777777778,
+    "full_gradient_metrics": {
+      "mean_l2_norm": 0.27569618515882566,
+      "mean_absolute_gradient": 0.027074184183523108,
+      "mean_within_vector_variance": 0.0023924287033714885,
+      "mean_variance_across_initializations": 0.0024451026202767148,
+      "mean_near_zero_fraction": 0.2777777777777778
+    },
+    "causally_active_metrics": {
+      "mean_l2_norm": 0.27569618515882566,
+      "mean_absolute_gradient": 0.034809665378815434,
+      "mean_within_vector_variance": 0.0030601709184506537,
+      "mean_variance_across_initializations": 0.0031437033689272055,
+      "mean_near_zero_fraction": 0.07142857142857142
+    }
+  },
+  "circular_depth_3": {
+    "config_id": "circular_depth_3",
+    "entanglement": "circular",
+    "depth": 3,
+    "n_qubits": 6,
+    "total_parameters": 54,
+    "causally_active_parameters": 46,
+    "structural_zero_parameters": 8,
+    "structural_zero_fraction": 0.14814814814814814,
+    "numerically_verified_structural_zeros": 8,
+    "active_parameter_fraction": 0.8518518518518519,
+    "full_gradient_metrics": {
+      "mean_l2_norm": 0.28562011346491845,
+      "mean_absolute_gradient": 0.026292130826925365,
+      "mean_within_vector_variance": 0.0015857507622473752,
+      "mean_variance_across_initializations": 0.0015714456613473051,
+      "mean_near_zero_fraction": 0.1759259259259259
+    },
+    "causally_active_metrics": {
+      "mean_l2_norm": 0.28562011346491845,
+      "mean_absolute_gradient": 0.030864675318564558,
+      "mean_within_vector_variance": 0.001857217186840039,
+      "mean_variance_across_initializations": 0.0018447405589729232,
+      "mean_near_zero_fraction": 0.03260869565217391
+    }
+  },
+  "circular_depth_4": {
+    "config_id": "circular_depth_4",
+    "entanglement": "circular",
+    "depth": 4,
+    "n_qubits": 6,
+    "total_parameters": 72,
+    "causally_active_parameters": 64,
+    "structural_zero_parameters": 8,
+    "structural_zero_fraction": 0.1111111111111111,
+    "numerically_verified_structural_zeros": 8,
+    "active_parameter_fraction": 0.8888888888888888,
+    "full_gradient_metrics": {
+      "mean_l2_norm": 0.3633791619077282,
+      "mean_absolute_gradient": 0.03114225413363605,
+      "mean_within_vector_variance": 0.0018430436229049949,
+      "mean_variance_across_initializations": 0.0018962685353338194,
+      "mean_near_zero_fraction": 0.13055555555555556
+    },
+    "causally_active_metrics": {
+      "mean_l2_norm": 0.3633791619077282,
+      "mean_absolute_gradient": 0.03503503590034055,
+      "mean_within_vector_variance": 0.0020702818063568665,
+      "mean_variance_across_initializations": 0.0021333021022505467,
+      "mean_near_zero_fraction": 0.021875
+    }
+  }
+}

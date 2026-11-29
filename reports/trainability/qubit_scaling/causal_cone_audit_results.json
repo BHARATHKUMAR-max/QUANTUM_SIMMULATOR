@@ -1,0 +1,157 @@
+{
+  "audit_metadata": {
+    "date": "2026-11-29",
+    "task": "Day 39 Scientific Validation Audit",
+    "experiment": "VQC Qubit-Scaling Trainability Experiment",
+    "total_trials_audited": 150,
+    "causal_cone_definition": {
+      "observable": "local Pauli-Z on wire 0",
+      "entanglement": "linear nearest-neighbour CNOT (0->1, 1->2, ...)",
+      "depth": 2,
+      "rotation_gates": [
+        "RX",
+        "RY",
+        "RZ"
+      ],
+      "active_parameters_description": "Layer 0 Wire 0 (RX, RY, RZ), Layer 0 Wire 1 (RX, RY, RZ), Layer 1 Wire 0 (RX, RY). Layer 1 Wire 0 RZ commutes with Z_0. Layer 1 Wire 1 is target of CNOT(0,1) and does not back-propagate to Z_0. Wires 2..n-1 are outside reverse causal cone in both layers.",
+      "total_active_parameter_count": 8
+    }
+  },
+  "per_qubit_comparison": {
+    "2": {
+      "n_qubits": 2,
+      "total_parameters": 12,
+      "causally_active_parameters": 8,
+      "structural_zero_parameters": 4,
+      "structural_zero_fraction": 0.3333333333333333,
+      "full_gradient_metrics": {
+        "mean_l2_norm": 0.43645616219793065,
+        "std_l2_norm": 0.10867294974372453,
+        "mean_absolute_gradient": 0.07933782992455066,
+        "std_absolute_gradient": 0.018334014292709123,
+        "mean_within_vector_variance": 0.015603032924353989,
+        "std_within_vector_variance": 0.007324084823373326,
+        "mean_near_zero_fraction": 0.33888888888888896,
+        "mean_variance_across_initializations": 0.016945392113312686
+      },
+      "causally_active_metrics": {
+        "mean_l2_norm": 0.43645616219793065,
+        "std_l2_norm": 0.10867294974372453,
+        "mean_absolute_gradient": 0.11900674488682597,
+        "std_absolute_gradient": 0.027501021439063682,
+        "mean_within_vector_variance": 0.02248744088023304,
+        "std_within_vector_variance": 0.010794090563939346,
+        "mean_near_zero_fraction": 0.008333333333333333,
+        "mean_variance_across_initializations": 0.02541808816996903
+      }
+    },
+    "4": {
+      "n_qubits": 4,
+      "total_parameters": 24,
+      "causally_active_parameters": 8,
+      "structural_zero_parameters": 16,
+      "structural_zero_fraction": 0.6666666666666666,
+      "full_gradient_metrics": {
+        "mean_l2_norm": 0.43994121150454224,
+        "std_l2_norm": 0.1276276514534088,
+        "mean_absolute_gradient": 0.03868780517546286,
+        "std_absolute_gradient": 0.011514269552470478,
+        "mean_within_vector_variance": 0.008318214579479727,
+        "std_within_vector_variance": 0.004694782814179207,
+        "mean_near_zero_fraction": 0.6736111111111113,
+        "mean_variance_across_initializations": 0.00874713046094529
+      },
+      "causally_active_metrics": {
+        "mean_l2_norm": 0.43994121150454224,
+        "std_l2_norm": 0.1276276514534088,
+        "mean_absolute_gradient": 0.11606341552638849,
+        "std_absolute_gradient": 0.03454280865741143,
+        "mean_within_vector_variance": 0.02254039961154754,
+        "std_within_vector_variance": 0.013555385090643359,
+        "mean_near_zero_fraction": 0.020833333333333332,
+        "mean_variance_across_initializations": 0.026241391382835863
+      }
+    },
+    "6": {
+      "n_qubits": 6,
+      "total_parameters": 36,
+      "causally_active_parameters": 8,
+      "structural_zero_parameters": 28,
+      "structural_zero_fraction": 0.7777777777777778,
+      "full_gradient_metrics": {
+        "mean_l2_norm": 0.4368311766414641,
+        "std_l2_norm": 0.1372067487709776,
+        "mean_absolute_gradient": 0.02590324615539377,
+        "std_absolute_gradient": 0.007007714090050873,
+        "mean_within_vector_variance": 0.005608896112885357,
+        "std_within_vector_variance": 0.003495043952973752,
+        "mean_near_zero_fraction": 0.7796296296296298,
+        "mean_variance_across_initializations": 0.005634502178846252
+      },
+      "causally_active_metrics": {
+        "mean_l2_norm": 0.4368311766414641,
+        "std_l2_norm": 0.13720674877097763,
+        "mean_absolute_gradient": 0.11656460769927189,
+        "std_absolute_gradient": 0.03153471340522893,
+        "mean_within_vector_variance": 0.022134051278765523,
+        "std_within_vector_variance": 0.014924944484281645,
+        "mean_near_zero_fraction": 0.008333333333333333,
+        "mean_variance_across_initializations": 0.025355259804808135
+      }
+    },
+    "8": {
+      "n_qubits": 8,
+      "total_parameters": 48,
+      "causally_active_parameters": 8,
+      "structural_zero_parameters": 40,
+      "structural_zero_fraction": 0.8333333333333334,
+      "full_gradient_metrics": {
+        "mean_l2_norm": 0.4539107833353331,
+        "std_l2_norm": 0.11919459929433622,
+        "mean_absolute_gradient": 0.01981446039972744,
+        "std_absolute_gradient": 0.005233640988617211,
+        "mean_within_vector_variance": 0.004496722160424886,
+        "std_within_vector_variance": 0.002412144329987631,
+        "mean_near_zero_fraction": 0.8354166666666665,
+        "mean_variance_across_initializations": 0.004654657888750892
+      },
+      "causally_active_metrics": {
+        "mean_l2_norm": 0.4539107833353331,
+        "std_l2_norm": 0.11919459929433622,
+        "mean_absolute_gradient": 0.11888676239836454,
+        "std_absolute_gradient": 0.031401845931703254,
+        "mean_within_vector_variance": 0.024526514455086468,
+        "std_within_vector_variance": 0.014373146607445259,
+        "mean_near_zero_fraction": 0.0125,
+        "mean_variance_across_initializations": 0.02792794733250535
+      }
+    },
+    "10": {
+      "n_qubits": 10,
+      "total_parameters": 60,
+      "causally_active_parameters": 8,
+      "structural_zero_parameters": 52,
+      "structural_zero_fraction": 0.8666666666666667,
+      "full_gradient_metrics": {
+        "mean_l2_norm": 0.42521469194154743,
+        "std_l2_norm": 0.12769863576057103,
+        "mean_absolute_gradient": 0.01508433692171915,
+        "std_absolute_gradient": 0.004845508961905562,
+        "mean_within_vector_variance": 0.0032200152506765747,
+        "std_within_vector_variance": 0.0017355461586103856,
+        "mean_near_zero_fraction": 0.8683333333333335,
+        "mean_variance_across_initializations": 0.0032818895842516792
+      },
+      "causally_active_metrics": {
+        "mean_l2_norm": 0.42521469194154743,
+        "std_l2_norm": 0.12769863576057103,
+        "mean_absolute_gradient": 0.11313252691289342,
+        "std_absolute_gradient": 0.036341317214291714,
+        "mean_within_vector_variance": 0.021411992582712706,
+        "std_within_vector_variance": 0.012793782828645395,
+        "mean_near_zero_fraction": 0.0125,
+        "mean_variance_across_initializations": 0.024614171881887595
+      }
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "experiment_id": "0e3065d2-42fd-4fdd-acf3-af8abeae80d1",
+  "timestamp": "2026-11-28T15:09:52.717202+00:00",
+  "svm_config": {
+    "C": 1.0,
+    "probability": true,
+    "class_weight": null,
+    "decision_function_shape": "ovr",
+    "random_state": 42,
+    "train_sample_cap": 200
+  },
+  "kernel_config": {
+    "n_qubits": 3,
+    "feature_map": "zz",
+    "entanglement": "linear",
+    "scaling_range": null,
+    "rotation_scaling": 2.0,
+    "device_name": "default.qubit",
+    "seed": null,
+    "reps": 1,
+    "interaction_type": "havlicek"
+  },
+  "metrics": {
+    "accuracy": 0.111111,
+    "precision_macro": 0.066667,
+    "recall_macro": 0.083333,
+    "f1_macro": 0.074074,
+    "f1_weighted": 0.098765,
+    "balanced_accuracy": 0.083333,
+    "roc_auc": 0.349471
+  },
+  "metrics_full": {
+    "accuracy": 0.111111,
+    "precision": {
+      "macro": 0.066667,
+      "weighted": 0.088889,
+      "positive": null,
+      "per_class": {
+        "0": 0.0,
+        "1": 0.2,
+        "2": 0.0
+      }
+    },
+    "recall": {
+      "macro": 0.083333,
+      "weighted": 0.111111,
+      "positive": null,
+      "per_class": {
+        "0": 0.0,
+        "1": 0.25,
+        "2": 0.0
+      }
+    },
+    "f1_macro": 0.074074,
+    "f1_weighted": 0.098765,
+    "f1": {
+      "macro": 0.074074,
+      "weighted": 0.098765,
+      "positive": null,
+      "per_class": {
+        "0": 0.0,
+        "1": 0.222222,
+        "2": 0.0
+      }
+    },
+    "balanced_accuracy": 0.083333,
+    "roc_auc": {
+      "value": 0.349471,
+      "ovr_macro": 0.349471,
+      "ovr_weighted": 0.372487,
+      "per_class": {
+        "0": 0.555556,
+        "1": 0.35,
+        "2": 0.142857
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        0
+      ]
+    ],
+    "class_labels": [
+      0,
+      1,
+      2
+    ],
+    "sample_count": 9,
+    "task_type": "multiclass",
+    "positive_label": null,
+    "warnings": [],
+    "metadata": {
+      "zero_division_policy": 0.0,
+      "probabilities_provided": true,
+      "decision_scores_provided": false,
+      "score_type": "probabilities",
+      "labels_source": "explicit"
+    }
+  },
+  "classes": [
+    0,
+    1,
+    2
+  ],
+  "n_train": 18,
+  "n_test": 9,
+  "n_qubits": 3,
+  "support_vectors_count": 18,
+  "matrix_source": "precomputed",
+  "timing": {
+    "kernel_train_matrix_seconds": 0.022004,
+    "kernel_test_matrix_seconds": 0.011331,
+    "total_kernel_seconds": 0.033348,
+    "svm_fit_seconds": 0.001247,
+    "predict_seconds": 0.000249,
+    "svm_total_seconds": 0.001496,
+    "total_experiment_seconds": 0.035049,
+    "total_seconds": 0.035049
+  },
+  "simulator_disclaimer": "PennyLane default.qubit is a classical quantum circuit simulator. Results from this project cannot establish practical quantum speedup over classical hardware.",
+  "warnings": [],
+  "metadata": {
+    "kernel_fitted": false,
+    "probability_enabled": true
+  },
+  "dataset": "wine",
+  "kernel_matrix_shapes": {
+    "K_train_train": [
+      18,
+      18
+    ],
+    "K_test_train": [
+      9,
+      18
+    ]
+  }
+}

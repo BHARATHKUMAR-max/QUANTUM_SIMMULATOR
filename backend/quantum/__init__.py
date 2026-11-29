@@ -97,6 +97,28 @@ from backend.quantum.quantum_kernel import (
     build_zz_feature_map,
     get_entanglement_pairs,
 )
+from backend.quantum.kernel_cache import (
+    DEFAULT_CACHE_DIR,
+    KernelMatrixCache,
+    KernelResourceConfig,
+    apply_training_sample_cap,
+    compute_kernel_fingerprint,
+    estimate_kernel_matrix_memory,
+)
+from backend.quantum.quantum_svm import (
+    QuantumSVMClassifier,
+    QuantumSVMConfig,
+    QuantumSVMResult,
+)
+from backend.quantum.kernel_matrix import (
+    DEFAULT_TRAIN_SAMPLE_CAP,
+    KernelMatrixProgress,
+    KernelMatrixResult,
+    KernelMatrixValidationResult,
+    fit_and_generate_kernel_matrices,
+    generate_kernel_matrices,
+    validate_kernel_matrices,
+)
 from backend.quantum.vqc_repeated_runs import (
     VQCRunRecord,
     VQCRepeatedRunResult,
@@ -111,6 +133,26 @@ from backend.quantum.vqc_trainer import (
     binary_cross_entropy_loss,
     derive_reproducible_seeds,
     multiclass_cross_entropy_loss,
+)
+from backend.quantum.gradient_measurement import (
+    GradientMeasurementConfig,
+    GradientMeasurementResult,
+    GradientStatistics,
+    LayerGradientStatistics,
+    measure_vqc_gradients,
+    calculate_gradient_statistics,
+    calculate_layer_gradient_statistics,
+    validate_gradient_values,
+    measure_track_a_gradients,
+)
+from backend.quantum.trainability_repeated_runs import (
+    RepeatedInitializationConfig,
+    InitializationRunResult,
+    RepeatedInitializationResult,
+    run_repeated_gradient_measurements,
+    aggregate_gradient_measurements,
+    validate_initialization_seeds,
+    aggregate_per_layer_measurements,
 )
 
 __all__ = [
@@ -182,6 +224,43 @@ __all__ = [
     "VALID_FEATURE_MAPS",
     "DEFAULT_INTERACTION",
     "VALID_INTERACTIONS",
+    # Quantum Kernel SVM (Day 32)
+    "QuantumSVMClassifier",
+    "QuantumSVMConfig",
+    "QuantumSVMResult",
+    # Kernel Caps, Caching & Guardrails (Day 33)
+    "KernelResourceConfig",
+    "KernelMatrixCache",
+    "estimate_kernel_matrix_memory",
+    "apply_training_sample_cap",
+    "compute_kernel_fingerprint",
+    "DEFAULT_CACHE_DIR",
+    # Kernel Matrix Generation (Day 31)
+    "DEFAULT_TRAIN_SAMPLE_CAP",
+    "KernelMatrixProgress",
+    "KernelMatrixResult",
+    "KernelMatrixValidationResult",
+    "fit_and_generate_kernel_matrices",
+    "generate_kernel_matrices",
+    "validate_kernel_matrices",
+    # Gradient Measurement (Day 37)
+    "GradientMeasurementConfig",
+    "GradientMeasurementResult",
+    "GradientStatistics",
+    "LayerGradientStatistics",
+    "measure_vqc_gradients",
+    "calculate_gradient_statistics",
+    "calculate_layer_gradient_statistics",
+    "validate_gradient_values",
+    "measure_track_a_gradients",
+    # Repeated Initializations (Day 38)
+    "RepeatedInitializationConfig",
+    "InitializationRunResult",
+    "RepeatedInitializationResult",
+    "run_repeated_gradient_measurements",
+    "aggregate_gradient_measurements",
+    "validate_initialization_seeds",
+    "aggregate_per_layer_measurements",
     # Circuits & Verification
     "build_ry_rotation_circuit",
     "build_single_qubit_rotation_circuit",

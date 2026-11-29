@@ -1,0 +1,22 @@
+{
+  "pennylane_version": "0.45.1",
+  "numpy_version": "2.5.5",
+  "python_version": "3.13.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "timestamp": "2026-11-29T06:59:31Z",
+  "master_seed": 42,
+  "seed_derivation": "numpy.random.SeedSequence(master_seed).spawn(30)",
+  "hardware_execution": "classical_cpu_statevector_simulator",
+  "quantum_hardware": false,
+  "fixed_parameters": {
+    "depth": 2,
+    "entanglement": "linear",
+    "rotation_gates": "RX+RY+RZ",
+    "objective": "cost = (1.0 - expectation_z) / 2.0",
+    "observable": "local Pauli-Z on wire 0",
+    "initial_state": "|0...0> (computational zero)",
+    "initialization_distribution": "theta_i ~ Uniform(0, 2*pi)",
+    "device": "default.qubit",
+    "shots": null
+  }
+}
