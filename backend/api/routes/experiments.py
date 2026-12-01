@@ -29,6 +29,7 @@ from backend.api.schemas.experiment import (
 from backend.api.schemas.history import (
     ExperimentAggregateItemResponse,
     ExperimentDetailResponse,
+    ExperimentEventItemResponse,
     ExperimentHistoryItem,
     ExperimentHistoryResponse,
     ExperimentRunItemResponse,
@@ -343,3 +344,29 @@ async def cancel_experiment(experiment_id: str) -> ExperimentCancellationRespons
     """Request cooperative cancellation at next safe execution checkpoint."""
     experiment_manager = get_experiment_manager()
     return experiment_manager.cancel_experiment(experiment_id)
+
+
+@router.get(
+    "/{experiment_id}/events",
+    response_model=List[ExperimentEventItemResponse],
+    summary="Get Experiment Lifecycle Events",
+    description="Retrieve chronological execution lifecycle events for an experiment.",
+)
+async def get_experiment_events(experiment_id: str) -> List[ExperimentEventItemResponse]:
+    """Retrieve persisted execution lifecycle events."""
+    experiment_manager = get_experiment_manager()
+    experiment_manager.get_experiment(experiment_id)
+    events = experiment_manager.repository.get_experiment_events(experiment_id)
+    return [
+        ExperimentEventItemResponse(
+            event_id=e["event_id"],
+            experiment_id=e["experiment_id"],
+            event_type=e["event_type"],
+            stage=e.get("stage"),
+            message=e.get("message") or "",
+            details=e.get("details"),
+            timestamp=e["timestamp"],
+        )
+        for e in events
+    ]
+

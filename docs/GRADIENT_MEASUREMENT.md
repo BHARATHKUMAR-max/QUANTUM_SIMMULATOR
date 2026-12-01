@@ -197,11 +197,15 @@ Every measurement produces a comprehensive `GradientMeasurementResult` that seri
   "validation_time_s": 0.000105,
   "total_measurement_time_s": 0.006840,
   "status": "success",
-  "pennylane_version": "0.40.0",
-  "numpy_version": "2.2.3",
+  "pennylane_version": "0.45.1",
+  "numpy_version": "2.5.5",
   "python_version": "3.13.1"
 }
 ```
+
+> [!NOTE]
+> **Runtime Environment Provenance:**
+> The above JSON payload reflects the active project environment runtime versions (`pennylane==0.45.1`, `numpy==2.5.5`, `python==3.13.1`). Historical benchmark trials executed and logged in earlier milestones recorded environment versions corresponding to those specific protocol runs; historical raw artifacts remain immutable per scientific auditing standards.
 
 ---
 

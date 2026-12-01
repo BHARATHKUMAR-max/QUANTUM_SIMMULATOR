@@ -46,6 +46,17 @@ from backend.api.schemas.history import (
     ExperimentHistoryResponse,
     ExperimentRunItemResponse,
 )
+from backend.api.schemas.trainability import (
+    TrainabilityExperimentGroupItem,
+    TrainabilityExperimentsResponse,
+    GradientTrialItem,
+    GradientTrialsResponse,
+    QubitScalingResponse,
+    DepthEntanglementResponse,
+    InitializationAnalysisResponse,
+    VQCEpochLossRun,
+    VQCConvergenceResponse,
+)
 from backend.api.schemas.models import (
     ClassicalModelItem,
     DummyHyperparameters,
@@ -118,4 +129,13 @@ __all__ = [
     "ExperimentRunItemResponse",
     "ExperimentAggregateItemResponse",
     "ExperimentDetailResponse",
+    "TrainabilityExperimentGroupItem",
+    "TrainabilityExperimentsResponse",
+    "GradientTrialItem",
+    "GradientTrialsResponse",
+    "QubitScalingResponse",
+    "DepthEntanglementResponse",
+    "InitializationAnalysisResponse",
+    "VQCEpochLossRun",
+    "VQCConvergenceResponse",
 ]

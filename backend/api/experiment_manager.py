@@ -50,7 +50,7 @@ from backend.data.schemas import (
 )
 from backend.data.splitting import create_train_test_split
 from backend.evaluation.metrics import evaluate_predictions
-from backend.training.aggregation import compute_aggregates
+from backend.training.aggregation import TRACKED_METRICS, compute_aggregates
 from backend.training.repeated_runs import (
     DEFAULT_SEEDS,
     _execute_single_run,
@@ -89,6 +89,15 @@ def compute_dataset_fingerprint(managed_dataset: Any) -> str:
         return hashlib.sha256(str(getattr(managed_dataset, "name", "dataset")).encode("utf-8")).hexdigest()
 
 
+def get_installed_pennylane_version() -> str:
+    """Return runtime PennyLane version, or 'unknown' if not installed."""
+    try:
+        import pennylane as qml
+        return qml.__version__
+    except ImportError:
+        return "unknown"
+
+
 def get_provenance_metadata() -> Dict[str, str]:
     """Capture runtime package versions and hardware platform provenance."""
     return {
@@ -97,7 +106,7 @@ def get_provenance_metadata() -> Dict[str, str]:
         "scikit_learn_version": sklearn.__version__,
         "numpy_version": np.__version__,
         "pandas_version": pd.__version__,
-        "pennylane_version": "0.40.0",
+        "pennylane_version": get_installed_pennylane_version(),
         "api_version": "1.0.0",
     }
 
@@ -574,7 +583,7 @@ class ExperimentManager:
                 "config_fingerprint": config_fingerprint,
                 "schema_version": "1.0.0",
                 "python_version": sys.version.split()[0],
-                "pennylane_version": "0.40.0",
+                "pennylane_version": get_installed_pennylane_version(),
                 "scikit_learn_version": sklearn.__version__,
                 "environment_provenance": get_provenance_metadata(),
                 "dataset_metadata": dataset_meta,
@@ -814,7 +823,17 @@ class ExperimentManager:
         )
 
         comp_mode_str = exp.raw_config.get("comparison_mode", "matched_reduced")
-        comp_cfg = ComparisonModeConfig(mode=comp_mode_str)
+        target_qubits = None
+        enabled_quantum_cfgs = [m for m in exp.raw_config.get("quantum_models", []) if m.get("enabled", True)]
+        if enabled_quantum_cfgs:
+            target_qubits = int(enabled_quantum_cfgs[0].get("n_qubits", 4))
+        elif comp_mode_str == "quantum_limited":
+            target_qubits = 4
+
+        comp_cfg = ComparisonModeConfig(
+            mode=comp_mode_str,
+            qubit_count=target_qubits if comp_mode_str == "quantum_limited" else None,
+        )
 
         # ---------------------------------------------------------------------
         # 4. Model Execution Loop
@@ -871,11 +890,20 @@ class ExperimentManager:
                     run_res = RepeatedRunResult(
                         experiment_id=exp.experiment_id,
                         run_number=run_idx,
+                        random_state=split.random_state,
+                        train_indices=list(split.train_indices),
+                        test_indices=list(split.test_indices),
+                        n_train=split.n_train,
+                        n_test=split.n_test,
+                        train_class_distribution={str(k): int(v) for k, v in split.train_class_distribution.items()},
+                        test_class_distribution={str(k): int(v) for k, v in split.test_class_distribution.items()},
                         model_name=model_name,
-                        seed=split.random_state,
-                        train_time=0.0,
-                        inference_time=0.0,
-                        status="failed",
+                        model_config=model_params,
+                        train_time_seconds=0.0,
+                        inference_time_seconds=0.0,
+                        preprocessing_time_seconds=0.0,
+                        total_time_seconds=0.0,
+                        failed=True,
                         error_message=str(exc),
                     )
 
@@ -1042,7 +1070,8 @@ class ExperimentManager:
                         logger.warning("Failed to persist quantum run for %s (%s): %s", exp.experiment_id, model_name, exc)
 
             # Aggregate quantum model metrics
-            agg = compute_aggregates(all_runs_map[model_name], model_name=model_name)
+            q_metrics = list(TRACKED_METRICS) + (["kernel_matrix_time_seconds"] if model_name == "qksvm" else [])
+            agg = compute_aggregates(all_runs_map[model_name], model_name=model_name, custom_metrics=q_metrics)
             model_results[model_name] = {
                 "model_name": model_name,
                 "model_family": "quantum",
@@ -1064,7 +1093,13 @@ class ExperimentManager:
                         "metrics_aggregates": {k: v.to_dict() for k, v in agg.items()} if agg else {},
                         "aggregate_confusion_matrix": all_runs_map[model_name][0].confusion_matrix if all_runs_map[model_name] else None,
                         "aggregate_timings": {
-                            "mean_train_time": agg.get("train_time", {}).to_dict().get("mean") if agg and "train_time" in agg else None,
+                            "mean_train_time": (
+                                agg.get("train_time_seconds").to_dict().get("mean")
+                                if agg and "train_time_seconds" in agg and agg.get("train_time_seconds")
+                                else agg.get("train_time").to_dict().get("mean")
+                                if agg and "train_time" in agg and agg.get("train_time")
+                                else None
+                            ),
                         },
                     })
                 except Exception as exc:
@@ -1089,7 +1124,11 @@ class ExperimentManager:
                 "mean_accuracy": aggs.get("accuracy", {}).get("mean"),
                 "std_accuracy": aggs.get("accuracy", {}).get("std"),
                 "mean_f1_macro": aggs.get("f1_macro", {}).get("mean"),
-                "mean_train_time": aggs.get("train_time", {}).get("mean"),
+                "mean_train_time": (
+                    aggs.get("train_time_seconds", {}).get("mean")
+                    if "train_time_seconds" in aggs
+                    else aggs.get("train_time", {}).get("mean")
+                ),
             }
 
         final_result = {
@@ -1147,56 +1186,75 @@ class ExperimentManager:
 
         try:
             # 1. Preprocessing
-            prep_artifact = fit_preprocessor(split.X_train, preprocessing_config)
-            X_train_proc = transform_with_preprocessor(split.X_train, prep_artifact)
-            X_test_proc = transform_with_preprocessor(split.X_test, prep_artifact)
+            prep_artifact = fit_preprocessor(split.X_train, config=preprocessing_config)
+            X_train_proc = transform_with_preprocessor(prep_artifact, split.X_train)
+            X_test_proc = transform_with_preprocessor(prep_artifact, split.X_test)
 
             # 2. Dimensionality reduction to match qubit count via PCA
             from backend.data.dimensionality_reduction import fit_pca, transform_with_pca
             from backend.data.schemas import PCAConfig
             pca_artifact = fit_pca(X_train_proc, PCAConfig(n_components=n_qubits))
-            X_train_q = transform_with_pca(X_train_proc, pca_artifact)
-            X_test_q = transform_with_pca(X_test_proc, pca_artifact)
+            X_train_q = transform_with_pca(pca_artifact, X_train_proc)
+            X_test_q = transform_with_pca(pca_artifact, X_test_proc)
 
-            y_train = split.y_train.values if hasattr(split.y_train, "values") else np.asarray(split.y_train)
-            y_test = split.y_test.values if hasattr(split.y_test, "values") else np.asarray(split.y_test)
+            y_train = np.asarray(split.y_train)
+            y_test = np.asarray(split.y_test)
 
             # 3. Model instantiation and training
             fit_start = time.monotonic()
             if model_id == "qksvm":
-                from backend.quantum.quantum_svm import QuantumKernelSVC
-                clf = QuantumKernelSVC(
+                from backend.quantum.quantum_svm import QuantumSVMClassifier, QuantumSVMConfig
+                from backend.quantum.quantum_kernel import QuantumKernelConfig
+                fmap = "zz" if str(quantum_config.get("feature_encoding", "angle")).lower() in ("zz", "zz_feature_map") else "z"
+                k_cfg = QuantumKernelConfig(
                     n_qubits=n_qubits,
-                    feature_encoding=quantum_config.get("feature_encoding", "angle"),
-                    C=1.0,
-                    train_sample_cap=200,
+                    feature_map=fmap,
+                    device_name=quantum_config.get("device_name", "default.qubit"),
                 )
+                s_cfg = QuantumSVMConfig(
+                    C=float(quantum_config.get("regularization_c", 1.0)),
+                    train_sample_cap=int(quantum_config.get("max_samples", 200)),
+                    overflow_strategy="stratified_subsample",
+                    random_state=split.random_state,
+                )
+                clf = QuantumSVMClassifier(svm_config=s_cfg, kernel_config=k_cfg)
                 clf.fit(X_train_q, y_train)
             else:
                 from backend.quantum.vqc_classifier import VQCClassifier
                 from backend.quantum.vqc_trainer import VQCTrainingConfig
                 clf = VQCClassifier(
                     n_qubits=n_qubits,
-                    circuit_depth=quantum_config.get("circuit_depth", 2),
+                    depth=int(quantum_config.get("circuit_depth", 2)),
                     entanglement=quantum_config.get("entanglement", "linear"),
                     rotation_gates=quantum_config.get("rotation_gates", "RX+RY+RZ"),
-                    feature_encoding=quantum_config.get("feature_encoding", "angle"),
+                    device_name=quantum_config.get("device_name", "default.qubit"),
+                    seed=split.random_state,
                 )
                 clf.fit(
                     X_train_q,
                     y_train,
                     training_config=VQCTrainingConfig(
                         optimizer=quantum_config.get("optimizer", "adam"),
-                        learning_rate=quantum_config.get("learning_rate", 0.05),
-                        epochs=min(quantum_config.get("epochs", 15), 15),  # safe ceiling for API trials
-                        seed=split.random_state,
+                        learning_rate=float(quantum_config.get("learning_rate", 0.05)),
+                        epochs=min(int(quantum_config.get("epochs", 15)), 15),  # safe ceiling for API trials
+                        random_state=split.random_state,
                     ),
                 )
             train_time = time.monotonic() - fit_start
 
             # 4. Evaluation
             eval_start = time.monotonic()
-            y_pred = clf.predict(X_test_q)
+            kernel_matrix_time = 0.0
+            if model_id == "qksvm":
+                pred_out = clf.predict(X_test_q, y_test)
+                y_pred = pred_out.y_pred
+                km = getattr(pred_out, "kernel_matrix_result", None) or getattr(clf, "_last_kernel_result", None)
+                if km is not None:
+                    kernel_matrix_time = float(getattr(km, "total_matrix_time", 0.0))
+                if kernel_matrix_time <= 0.0:
+                    kernel_matrix_time = train_time + inference_time
+            else:
+                y_pred = clf.predict(X_test_q)
             inference_time = time.monotonic() - eval_start
 
             y_proba = None
@@ -1219,34 +1277,58 @@ class ExperimentManager:
                 else:
                     roc_auc_val = float(eval_metrics.roc_auc)
 
+            metrics_payload = eval_metrics.to_experiment_metrics_dict() if hasattr(eval_metrics, "to_experiment_metrics_dict") else {}
+            if kernel_matrix_time > 0:
+                metrics_payload["kernel_matrix_time_seconds"] = kernel_matrix_time
+
             return RepeatedRunResult(
                 experiment_id=experiment_id,
                 run_number=run_number,
+                random_state=split.random_state,
+                train_indices=list(split.train_indices),
+                test_indices=list(split.test_indices),
+                n_train=split.n_train,
+                n_test=split.n_test,
+                train_class_distribution={str(k): int(v) for k, v in split.train_class_distribution.items()},
+                test_class_distribution={str(k): int(v) for k, v in split.test_class_distribution.items()},
                 model_name=model_id,
-                seed=split.random_state,
-                train_time=train_time,
-                inference_time=inference_time,
-                prep_time=0.0,
-                total_time=time.monotonic() - run_start,
+                model_config=quantum_config,
                 accuracy=eval_metrics.accuracy,
+                balanced_accuracy=eval_metrics.balanced_accuracy,
+                precision_macro=eval_metrics.precision_macro,
+                precision_weighted=eval_metrics.precision_weighted,
+                recall_macro=eval_metrics.recall_macro,
+                recall_weighted=eval_metrics.recall_weighted,
                 f1_macro=eval_metrics.f1_macro,
                 f1_weighted=eval_metrics.f1_weighted,
-                precision_macro=eval_metrics.precision_macro,
-                recall_macro=eval_metrics.recall_macro,
                 roc_auc=roc_auc_val,
-                status="completed",
                 confusion_matrix=eval_metrics.confusion_matrix,
+                train_time_seconds=train_time,
+                inference_time_seconds=inference_time,
+                preprocessing_time_seconds=0.0,
+                total_time_seconds=time.monotonic() - run_start,
+                failed=False,
+                metrics=metrics_payload,
             )
         except Exception as exc:
             logger.warning("Quantum model %s run %d failed: %s", model_id, run_number, exc)
             return RepeatedRunResult(
                 experiment_id=experiment_id,
                 run_number=run_number,
+                random_state=split.random_state,
+                train_indices=list(split.train_indices),
+                test_indices=list(split.test_indices),
+                n_train=split.n_train,
+                n_test=split.n_test,
+                train_class_distribution={str(k): int(v) for k, v in split.train_class_distribution.items()},
+                test_class_distribution={str(k): int(v) for k, v in split.test_class_distribution.items()},
                 model_name=model_id,
-                seed=split.random_state,
-                train_time=0.0,
-                inference_time=0.0,
-                status="failed",
+                model_config=quantum_config,
+                train_time_seconds=0.0,
+                inference_time_seconds=0.0,
+                preprocessing_time_seconds=0.0,
+                total_time_seconds=0.0,
+                failed=True,
                 error_message=str(exc),
             )
 

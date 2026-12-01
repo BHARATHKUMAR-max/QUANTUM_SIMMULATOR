@@ -57,6 +57,8 @@ logs/
 node_modules/
 frontend/dist/
 frontend/build/
+.vite/
+*.tsbuildinfo
 .next/
 .nuxt/
 

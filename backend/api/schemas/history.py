@@ -148,3 +148,15 @@ class ExperimentDetailResponse(BaseModel):
         if self.config_snapshot is None:
             self.config_snapshot = self.configuration
         return self
+
+
+class ExperimentEventItemResponse(BaseModel):
+    """Execution lifecycle event record from persistent SQLite log."""
+    event_id: str = Field(..., description="Unique event UUID")
+    experiment_id: str = Field(..., description="Parent experiment UUID")
+    event_type: str = Field(..., description="Event type ('submission', 'status_change', 'interrupted', etc.)")
+    stage: Optional[str] = Field(None, description="Execution stage when event occurred")
+    message: str = Field(..., description="Descriptive event message")
+    details: Optional[Dict[str, Any]] = Field(None, description="Structured event payload or context")
+    timestamp: str = Field(..., description="ISO 8601 UTC event timestamp")
+

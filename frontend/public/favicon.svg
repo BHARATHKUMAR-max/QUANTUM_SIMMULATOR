@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <circle cx="32" cy="32" r="30" fill="#0f172a" />
+  <!-- Quantum Orbital Rings -->
+  <ellipse cx="32" cy="32" rx="24" ry="9" fill="none" stroke="#6366f1" stroke-width="2.5" transform="rotate(-30 32 32)" />
+  <ellipse cx="32" cy="32" rx="24" ry="9" fill="none" stroke="#38bdf8" stroke-width="2.5" transform="rotate(30 32 32)" />
+  <ellipse cx="32" cy="32" rx="24" ry="9" fill="none" stroke="#a855f7" stroke-width="2.5" transform="rotate(90 32 32)" />
+  <!-- Central Nucleus -->
+  <circle cx="32" cy="32" r="6" fill="#38bdf8" />
+</svg>

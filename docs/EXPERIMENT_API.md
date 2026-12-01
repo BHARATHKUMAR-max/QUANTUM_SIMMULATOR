@@ -178,11 +178,15 @@ Valid state transitions:
     "dataset_metadata": { "name": "breast_cancer", "samples": 569, "features": 30 },
     "environment_provenance": {
       "python_version": "3.13.1",
-      "pennylane_version": "0.40.0",
-      "scikit_learn_version": "1.6.1"
+      "pennylane_version": "0.45.1",
+      "scikit_learn_version": "1.9.1"
     }
   }
   ```
+
+  > [!NOTE]
+  > **Environment Provenance & Historical Record Integrity:**
+  > Newly submitted experiments query runtime package versions dynamically (`qml.__version__` and `sklearn.__version__`). In earlier prototype iterations (prior to Day 48 provenance correction), PennyLane provenance was recorded with a hardcoded `"0.40.0"` fallback. To maintain strict scientific audit standards and immutable database record integrity, historical database records have **not** been retroactively altered or bulk-updated.
 
 ### 3.4 Cancel Running or Queued Experiment
 - **Method & Route:** `POST /api/v1/experiments/{experiment_id}/cancel`

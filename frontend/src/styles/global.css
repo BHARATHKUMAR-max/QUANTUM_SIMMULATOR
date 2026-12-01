@@ -1,0 +1,179 @@
+/* =============================================================================
+   QML Benchmark Studio — Global Styles & Layout Enhancements
+   ============================================================================= */
+
+@import './theme.css';
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--qml-font-sans);
+  background-color: var(--qml-bg-workspace);
+  color: var(--qml-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* App Layout Grid */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.sidebar {
+  width: 270px;
+  background-color: var(--qml-sidebar-bg);
+  color: var(--qml-sidebar-text);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  border-right: 1px solid var(--qml-sidebar-border);
+  transition: width 0.25s ease-in-out;
+  z-index: 100;
+}
+
+.sidebar.collapsed {
+  width: 80px;
+}
+
+.main-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background-color: var(--qml-bg-workspace);
+}
+
+.topbar {
+  height: 64px;
+  background-color: var(--qml-bg-surface);
+  border-bottom: 1px solid var(--qml-border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.75rem;
+  z-index: 90;
+}
+
+.content-area {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+/* Card Styling */
+.qml-card {
+  background-color: var(--qml-bg-surface);
+  border: 1px solid var(--qml-border-color);
+  border-radius: var(--qml-card-radius);
+  box-shadow: var(--qml-shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.qml-card:hover {
+  box-shadow: var(--qml-shadow-md);
+}
+
+.qml-card-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--qml-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.qml-card-body {
+  padding: 1.5rem;
+}
+
+/* Navigation Link */
+.nav-link-custom {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.75rem 1.1rem;
+  margin: 0.2rem 0.75rem;
+  border-radius: 8px;
+  color: var(--qml-sidebar-text);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.925rem;
+  transition: all 0.15s ease-in-out;
+}
+
+.nav-link-custom:hover {
+  color: var(--qml-sidebar-text-bright);
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.nav-link-custom.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.9) 0%, rgba(139, 92, 246, 0.9) 100%);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+/* Connection Badge */
+.connection-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.825rem;
+  font-weight: 600;
+}
+
+.connection-indicator.healthy {
+  background-color: rgba(16, 185, 129, 0.12);
+  color: #065f46;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.connection-indicator.degraded,
+.connection-indicator.disconnected {
+  background-color: rgba(239, 68, 68, 0.12);
+  color: #991b1b;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.connection-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.connection-pulse.healthy {
+  background-color: #10b981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.3);
+}
+
+.connection-pulse.disconnected {
+  background-color: #ef4444;
+}
+
+/* Code & Monospace font */
+.mono-text {
+  font-family: var(--qml-font-mono);
+  font-size: 0.875rem;
+}
+
+/* Scientific Badges */
+.badge-quantum {
+  background-color: rgba(139, 92, 246, 0.15);
+  color: #7c3aed;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+.badge-classical {
+  background-color: rgba(2, 132, 199, 0.15);
+  color: #0284c7;
+  border: 1px solid rgba(2, 132, 199, 0.3);
+}

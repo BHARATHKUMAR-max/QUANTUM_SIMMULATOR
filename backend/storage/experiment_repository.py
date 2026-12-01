@@ -19,6 +19,15 @@ from backend.storage.serialization import deserialize_json, serialize_json
 logger = logging.getLogger("qml_benchmark_storage.repository")
 
 
+def _get_default_pennylane_version() -> str:
+    """Return runtime PennyLane version for fallback, or 'unknown' if unavailable."""
+    try:
+        import pennylane as qml
+        return qml.__version__
+    except ImportError:
+        return "unknown"
+
+
 class ExperimentRepository:
     """Thread-safe persistent data access layer for experiment lifecycle and results."""
 
@@ -85,7 +94,7 @@ class ExperimentRepository:
                     exp_dict.get("config_fingerprint", ""),
                     exp_dict.get("schema_version", "1.0.0"),
                     exp_dict.get("python_version"),
-                    exp_dict.get("pennylane_version", "0.40.0"),
+                    exp_dict.get("pennylane_version") or _get_default_pennylane_version(),
                     exp_dict.get("scikit_learn_version"),
                     serialize_json(exp_dict.get("environment_provenance", {})),
                     serialize_json(exp_dict.get("dataset_metadata", {})),

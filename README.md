@@ -32,7 +32,7 @@ QML Benchmark Studio provides a reproducible experimental environment to train, 
 | UI components | [Bootstrap](https://getbootstrap.com/) |
 | Animations | [Framer Motion](https://www.framer.com/motion/) |
 | Data visualisation | [Plotly.js](https://plotly.com/javascript/) |
-| Testing | [pytest](https://pytest.org/) |
+| Testing | [pytest](https://pytest.org/) (1544 backend tests) + [Vitest](https://vitest.dev/) (85 frontend tests across 13 suites) |
 
 ---
 
@@ -135,10 +135,14 @@ Detailed project planning, technical architecture, and acceptance criteria are m
 - [REST API Architecture & Design](docs/API_DESIGN.md) — Day 43 FastAPI application architecture, Pydantic schemas, server-side validation guardrails, and CORS configuration.
 - [Experiment Execution API](docs/EXPERIMENT_API.md) — Day 45 asynchronous experiment submission, worker execution, progress telemetry, and cancellation.
 - [Experiment Persistence & Exports](docs/EXPERIMENT_PERSISTENCE.md) — Day 46 durable SQLite storage, migrations, history API, and CSV/JSON exports with formula injection safeguards.
+- [Frontend Setup & Architecture](docs/FRONTEND_SETUP.md) — Day 47 React, TypeScript, Vite, Bootstrap, Framer Motion, Plotly.js, and FastAPI integration foundation.
 - [JSON Schemas](docs/schemas/) — Formal Draft 2020-12 validation schemas for configuration, results, and execution state.
 - [MVP Scope](docs/MVP_SCOPE.md) — Formal specifications for datasets, models, trainability analysis, fair comparison modes, and documented research limitations.
 - [Development Backlog](docs/DEVELOPMENT_BACKLOG.md) — Actionable 12-epic development task backlog prioritized across the 8-week schedule.
 - [MVP Acceptance Checklist](docs/MVP_ACCEPTANCE_CHECKLIST.md) — Independent verification criteria for final MVP completion.
+- [Final Demonstration Script](reports/FINAL_DEMO_SCRIPT.md) — Step-by-step 12–15 minute live demonstration walkthrough with fallback plans.
+- [Final Research Summary](reports/FINAL_RESEARCH_SUMMARY.md) — Complete scientific synthesis across Days 1–52, mathematical invariants, and empirical comparisons.
+- [Final MVP Audit Report](reports/FINAL_MVP_AUDIT.md) — End-to-end integration and release-readiness assessment covering all 7 pages and workflows.
 
 ---
 
@@ -202,6 +206,27 @@ python -m uvicorn backend.api.main:app --host 127.0.0.1 --port 8000 --reload
 - **ReDoc Documentation:** [http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc)
 - **Health Endpoint:** [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health)
 - **Dataset API (Day 44):** Full RESTful dataset operations (`/builtin`, `/upload`, `/select-target`, `/validate`, `/profile`, `/{id}`, `DELETE /{id}`). See [docs/DATASET_API.md](docs/DATASET_API.md).
+
+### 7. Run the React + TypeScript Frontend
+
+```bash
+# In a new terminal, navigate to frontend directory
+cd frontend
+
+# Install Node dependencies (first time only)
+npm install
+
+# Start development server on http://localhost:5173
+npm run dev
+
+# Run frontend tests
+npm test
+
+# Production build
+npm run build
+```
+
+See [Frontend Setup Guide](docs/FRONTEND_SETUP.md) for architecture, proxy configuration, and component usage.
 
 ---
 
@@ -473,6 +498,74 @@ Reports and analytical summaries are exported to `reports/dataset_profiles/<data
   3. `correlation_heatmap.png` — Pearson correlation coefficient heatmap.
   4. `feature_boxplots.png` — Standardized (z-scored) distribution boxplots.
   5. `feature_variance.png` — Logarithmic feature variance comparisons.
+
+---
+
+## System Architecture
+
+```mermaid
+graph TD
+    subgraph Frontend["React 19 + TypeScript Frontend (Vite)"]
+        UI1["Overview & Health Dashboard"]
+        UI2["Dataset Studio (Built-ins & Upload)"]
+        UI3["Experiment Configuration & Guardrails"]
+        UI4["Experiment Runner (Live Telemetry)"]
+        UI5["Performance Comparison (Metrics & Timing)"]
+        UI6["Trainability Lab (Causal Cone & Scaling)"]
+        UI7["Reports & History (SQLite & Export)"]
+    end
+
+    subgraph API["FastAPI 0.165.0 REST Layer"]
+        R1["/health & /provenance"]
+        R2["/datasets (upload, validate, profile)"]
+        R3["/experiments (validate-config, run, status)"]
+        R4["/trainability (qubit-scaling, topologies, runs)"]
+        R5["/exports (sanitized CSV, durable JSON)"]
+    end
+
+    subgraph CoreEngine["Scientific Execution Core"]
+        M1["Data Pipeline (Leakage-Safe Partitioning, PCA, Selection)"]
+        M2["Classical ML (Dummy, SVM, Random Forest, MLP)"]
+        M3["Quantum ML (PennyLane VQC, Parameter-Shift Gradients)"]
+        M4["Quantum Kernel (ZZ/Z Feature Maps, Gram Matrices, QKSVM)"]
+        M5["Metrics Evaluator & Statistical Aggregator (ddof=1)"]
+    end
+
+    subgraph Storage["Persistence & Artifacts"]
+        DB[("SQLite Database: qml_benchmark_studio.db")]
+        CACHE["Quantum Kernel Gram Matrix Cache"]
+        REPORTS["JSON / CSV / Markdown Research Artifacts"]
+    end
+
+    Frontend -->|HTTP / JSON REST| API
+    API --> CoreEngine
+    CoreEngine --> Storage
+```
+
+---
+
+## Web Dashboard Suite (7 Pages)
+
+QML Benchmark Studio features a full-featured research dashboard:
+
+1. **Overview Dashboard (`/`):** System health, dynamic runtime detection (PennyLane, scikit-learn), aggregate experiment stats, and prominent scientific disclaimer.
+2. **Dataset Studio (`/datasets`):** Catalog of built-in datasets (Breast Cancer, Wine) with feature distributions, correlation heatmaps, class balances, and streaming CSV upload with UTF-8 security controls.
+3. **Experiment Configuration (`/experiments/configure`):** Interactive builder enforcing **Matched Reduced Features (Fair Comparison)**, classical baseline selection, quantum parameterization, and boundary guardrails (2–10 qubits, depth 1–4).
+4. **Experiment Runner (`/experiments/runner/:id`):** Real-time execution telemetry, stage-by-stage progress bar, structured event logs, and cancellation support.
+5. **Performance Comparison (`/experiments/comparison`):** Cross-model tabular metrics (Mean ± Std, $ddof=1$), multi-class confusion matrices, and separated computational timings (preprocessing, training, inference, quantum kernel construction).
+6. **Trainability Lab (`/trainability`):** Deep empirical analysis of 396 campaign executions, qubit scaling, the Day 39 Causal Cone invariant ($\operatorname{Var}_{active} \approx 0.0226 \pm 0.0011$, 8 active parameters), initialization strategies, and topology spreading.
+7. **Reports & History (`/reports`):** Searchable historical run table backed by SQLite, per-experiment configuration inspection, sanitized CSV export (formula injection safe), and durable JSON bundles.
+
+---
+
+## Troubleshooting Guide
+
+| Symptom | Root Cause | Solution |
+|---|---|---|
+| **Frontend displays "Backend Disconnected"** | FastAPI server is stopped or port 8000 is occupied | Verify `.\.venv\Scripts\python -m uvicorn backend.api.main:app --port 8000` is running in powershell. |
+| **Qubit count or depth inputs disabled/red** | Selected values outside safe bounds (2–10 qubits, depth 1–4) | Stay within 2–10 qubits and depths 1–4. Larger configurations trigger memory exhaustion ($2^n$ statevectors) or barren plateaus. |
+| **CSV upload returns HTTP 415 or 422** | Uploaded file is non-CSV, empty, or non-UTF-8 | Ensure file ends in `.csv`, contains $\ge 2$ columns and rows, and is saved with standard UTF-8 encoding. |
+| **Quantum model takes long to train** | Statevector simulation on CPU scales as $O(2^n)$ | Reduce qubit count to 4, depth to 1 or 2, and epochs to 5 for interactive testing. |
 
 ---
 

@@ -451,3 +451,31 @@ class TestResultsEndpoints:
         cm_data = cm_res.json()
         assert "confusion_matrices" in cm_data
         assert "dummy" in cm_data["confusion_matrices"]
+
+    def test_get_experiment_events(self, client: TestClient):
+        # 404 for nonexistent experiment
+        res_404 = client.get("/api/v1/experiments/exp-nonexistent-9999/events")
+        assert res_404.status_code == 404
+
+        # Run dummy experiment and fetch events
+        payload = get_minimal_classical_payload(model_name="dummy", n_runs=1)
+        res = client.post("/api/v1/experiments/run", json=payload)
+        exp_id = res.json()["experiment_id"]
+
+        for _ in range(50):
+            if client.get(f"/api/v1/experiments/{exp_id}/status").json()["current_status"] == "completed":
+                break
+            time.sleep(0.1)
+
+        events_res = client.get(f"/api/v1/experiments/{exp_id}/events")
+        assert events_res.status_code == 200
+        events_data = events_res.json()
+        assert isinstance(events_data, list)
+        assert len(events_data) >= 1
+        first_event = events_data[0]
+        assert "event_id" in first_event
+        assert "event_type" in first_event
+        assert "stage" in first_event
+        assert "message" in first_event
+        assert "timestamp" in first_event
+
